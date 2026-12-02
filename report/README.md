@@ -45,8 +45,8 @@ py -3 -X utf8 report/make_figures.py    # -> report/figures/*.png
 Mọi con số trong báo cáo đều lấy từ `numbers.json`, nên nếu dữ liệu thay đổi
 chỉ cần chạy lại hai script trên rồi biên dịch lại.
 
-## Việc cần làm trước khi nộp
+## Thông tin nhóm
 
-Trong `report.tex`, mục có nhãn `TODO — THAY THÔNG TIN NHÓM` ở phần khai báo
-`\newcommand`: tên thành viên, mã số sinh viên, email, giảng viên hướng dẫn,
-tên nhóm. Hiện đang để thông tin của nhóm 11 (chép từ bản mẫu) làm chỗ dự phòng.
+Đã điền sẵn trong `report.tex` (khối `THÔNG TIN NHÓM`): nhóm 10, bốn thành viên sắp
+theo MSSV tăng dần, và giảng viên hướng dẫn. Nếu cần đổi, sửa các `\newcommand`
+tương ứng — không phải sửa ở chỗ nào khác.
