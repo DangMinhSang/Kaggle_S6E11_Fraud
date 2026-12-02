@@ -1,0 +1,30 @@
+# data — competition csv, download from Kaggle
+data/*.csv
+!data/sample_submission.csv
+data/*.pkl
+data/*.npy
+
+# artifacts — OOF packs and caches, see docs/reproduction.md
+artifacts/
+
+# outputs
+outputs/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# tooling state
+.commandcode/
+
+# ide / os
+.vs/
+.idea/
+.vscode/
+Kaggle_S6E11_Fraud/
+*.pyproj
+Thumbs.db
+.DS_Store

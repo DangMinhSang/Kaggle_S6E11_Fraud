@@ -1,0 +1,38 @@
+folds:
+  n_splits: 5
+  shuffle: true
+  seed: 42
+
+data:
+  target: is_fraud
+  id: id
+  n_train: 699960
+  n_test: 299984
+  categorical: [merchant_category, card_type, auth_method, channel, device_type]
+
+# Zero-fraud zones, fitted on the shared split (do not tune further).
+zones:
+  merchant_risk_zero_fraud: 13.1
+  tiers:
+    z2: {velocity: 4.1, merchant_risk: 20.0}
+    z3: {velocity: 4.1, merchant_risk: 33.8}
+    z4_velocity: 6.0
+    z4_merchant_risk: 25.0
+  offsets: {z4: -2.0, z3: -4.0, z2: -6.0, z1: -8.0}
+  hierarchical_offsets: {t2: -2.0, t1: -4.0, base: -6.0}
+
+# v59 stack
+stack:
+  min_member_auc: 0.90
+  duplicate_corr: 0.99995
+  l2_grid_logit: [0.001, 0.003, 0.01, 0.03]
+  l2_grid_probit: [0.002, 0.006, 0.02]
+  l2_grid_rawlogit: [0.003, 0.01, 0.03, 0.1]
+  l2_grid_trispace: [0.0005, 0.0015, 0.004, 0.01]
+  l2_grid_tail: [0.001, 0.003, 0.008]
+  powell: {method: Powell, maxiter: 60, ftol: 1.0e-6}
+
+verification:
+  spearman_min: 0.99999
+  max_abs_diff: 1.0e-9
+  n_rows: 299984
