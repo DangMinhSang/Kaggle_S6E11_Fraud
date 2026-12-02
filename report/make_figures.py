@@ -134,19 +134,20 @@ save(fig, "fig_scoreboard.png")
 
 # ------------------------------------------------------- fig_ladder
 ladder = [
-    ("baseline", 0.9431), ("step3 FE", 0.9468), ("step8 suite", 0.9487),
-    ("step36-54 frontier", 0.9484), ("step59 stack", 0.9495),
-    ("step74-93 pureL1", 0.9492), ("step100-167 logit", 0.9495),
+    ("baseline", 0.9431), ("đặc trưng", 0.9468), ("đa mô hình", 0.9487),
+    ("bám public", 0.9484), ("stack CV", 0.9495), ("lớp tuyến tính", 0.9492),
+    ("tinh chỉnh", 0.9495),
 ]
-fig, ax = plt.subplots(figsize=(3.2, 1.7))
+fig, ax = plt.subplots(figsize=(3.3, 1.8))
 xs = np.arange(len(ladder))
 ax.plot(xs, [v for _, v in ladder], color="black", linewidth=0.9, marker="o", markersize=3.2,
         markerfacecolor="white", markeredgewidth=0.7)
 ax.set_xticks(xs)
-ax.set_xticklabels([n for n, _ in ladder], rotation=22, ha="right", fontsize=6)
+ax.set_xticklabels([n for n, _ in ladder], rotation=20, ha="right", fontsize=6.5)
+ax.set_xlim(-0.45, len(ladder) - 0.55)
 ax.set_ylabel("Private AUC tốt nhất")
 ax.set_ylim(0.9425, 0.9505)
-ax.annotate("đỉnh", xy=(4, 0.9495), xytext=(4.3, 0.9500), fontsize=6.5,
+ax.annotate("đỉnh", xy=(4, 0.9495), xytext=(4.35, 0.9498), fontsize=6.5,
             arrowprops=dict(arrowstyle="-", linewidth=0.5))
 save(fig, "fig_ladder.png")
 
