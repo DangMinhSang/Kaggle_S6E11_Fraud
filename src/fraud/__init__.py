@@ -1,4 +1,4 @@
-"""Kaggle Playground S6E11 — Fraud Detection.
+"""Kaggle S6E11 — Predicting Credit Card Fraud.
 
 Reference pipeline that reproduces the highest-private-score submission
 (``submission_v59_best_single_cv.csv``, private AUC 0.94949).

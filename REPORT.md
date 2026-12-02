@@ -1,4 +1,4 @@
-# Báo cáo — Kaggle Playground S6E11: Fraud Detection
+# Báo cáo — Kaggle S6E11: Predicting Credit Card Fraud
 
 ## 1. Tóm tắt
 

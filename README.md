@@ -1,4 +1,4 @@
-# Kaggle Playground S6E11 — Fraud Detection
+# Kaggle S6E11: Predicting Credit Card Fraud
 
 [![private AUC](https://img.shields.io/badge/private%20AUC-0.94949-2ea44f)](#scoreboard)
 [![public AUC](https://img.shields.io/badge/public%20AUC-0.95293-blue)](#scoreboard)

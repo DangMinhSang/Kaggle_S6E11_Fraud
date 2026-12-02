@@ -1,6 +1,6 @@
 % =====================================================================
 %  BÁO CÁO ĐỒ ÁN MÔN HỌC — LẬP TRÌNH PYTHON CHO MÁY HỌC
-%  Kaggle Playground S6E11: Fraud Detection
+%  Kaggle S6E11: Predicting Credit Card Fraud
 %
 %  BIÊN DỊCH BẰNG XeLaTeX hoặc LuaLaTeX (bắt buộc, để có tiếng Việt):
 %      xelatex report.tex
@@ -59,15 +59,16 @@
 %  THÔNG TIN NHÓM
 % =====================================================================
 \newcommand{\coursetitle}{LẬP TRÌNH PYTHON CHO MÁY HỌC}
-\newcommand{\contestname}{Kaggle Playground S6E11: Fraud Detection}
+\newcommand{\contestname}{Kaggle S6E11: Predicting Credit Card Fraud}
 \newcommand{\groupname}{Nhóm 11}
 
-\newcommand{\memberA}{Trương Minh Quân\textsuperscript{1,2}}
-\newcommand{\memberB}{Đặng Minh Sang\textsuperscript{1,2}}
-\newcommand{\memberC}{Lê Thanh Sang\textsuperscript{1,2}}
-\newcommand{\memberD}{Phan Minh Quân\textsuperscript{1,2}}
+% Thành viên, sắp theo MSSV tăng dần
+\newcommand{\memberA}{Phan Minh Quân\textsuperscript{1,2}}
+\newcommand{\memberB}{Trương Minh Quân\textsuperscript{1,2}}
+\newcommand{\memberC}{Đặng Minh Sang\textsuperscript{1,2}}
+\newcommand{\memberD}{Lê Thanh Sang\textsuperscript{1,2}}
 \newcommand{\advisor}{GVHD: ThS. Nguyễn Đức Vũ\textsuperscript{1,2}}
-\newcommand{\emails}{25521510, 25521572, 25521575, 25521505@gm.uit.edu.vn}
+\newcommand{\emails}{25521505, 25521510, 25521572, 25521575@gm.uit.edu.vn}
 \newcommand{\advisoremail}{vund@uit.edu.vn}
 
 \begin{document}
@@ -107,7 +108,7 @@ BÁO CÁO ĐỒ ÁN MÔN HỌC\par}
 \vspace{4pt}
 
 % ---- Abstract -------------------------------------------------------
-Cuộc thi \emph{Kaggle Playground S6E11: Fraud Detection} đặt ra bài toán phát hiện
+Cuộc thi \emph{Kaggle S6E11: Predicting Credit Card Fraud} đặt ra bài toán phát hiện
 gian lận thẻ tín dụng dưới dạng xếp hạng: với mỗi giao dịch, cho điểm số thể hiện
 mức độ đáng ngờ, đánh giá bằng ROC-AUC trên một tập kiểm tra mà chỉ một phần được
 công bố công khai trong lúc thi đấu. Trên $699{,}960$ giao dịch huấn luyện với
@@ -130,8 +131,8 @@ private, thấp hơn bản stack thuần cross-validation tới $0{,}0035$ AUC.
 % =====================================================================
 \section{Giới thiệu}
 
-\emph{Kaggle Playground S6E11} là một cuộc thi phát hiện gian lận giao dịch quy mô
-lớn. Mỗi dòng dữ liệu mô tả một giao dịch thẻ tín dụng bằng $24$ đặc trưng: điểm
+\emph{Kaggle S6E11: Predicting Credit Card Fraud} là một cuộc thi phát hiện gian lận
+giao dịch quy mô lớn, thuộc chuỗi \emph{Playground Series --- Season 6 Episode 11}. Mỗi dòng dữ liệu mô tả một giao dịch thẻ tín dụng bằng $24$ đặc trưng: điểm
 rủi ro của người bán, tốc độ và khoảng cách giao dịch, hồ sơ khách hàng, năm biến
 phân loại và sáu cờ cảnh báo nhị phân. Nhiệm vụ là dự đoán xác suất một giao dịch
 là gian lận sao cho thứ hạng của các giao dịch gian lận được đẩy lên cao nhất có
@@ -671,7 +672,8 @@ mô hình phức tạp.
 \vspace{-4pt}
 
 \begin{enumerate}[leftmargin=1.6em,label={[\arabic*]},itemsep=0pt,topsep=2pt]
-  \item Kaggle Playground S6E11 --- Fraud Detection, \emph{Kaggle}, 2026.
+  \item Kaggle, \emph{Predicting Credit Card Fraud} (Playground Series --- Season 6,
+        Episode 11), 2026. \texttt{playground-series-s6e11}.
   \item Ke, G. et al. LightGBM: A Highly Efficient Gradient Boosting Decision Tree.
         \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
   \item Chen, T. and Guestrin, C. XGBoost: A Scalable Tree Boosting System.
