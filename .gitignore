@@ -10,6 +10,13 @@ artifacts/
 # outputs
 outputs/
 
+# latex build artefacts (keep report.tex, figures, and the lecturer's template)
+report/build/
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+
 # python
 __pycache__/
 *.py[cod]

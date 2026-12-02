@@ -1,0 +1,140 @@
+{
+ "n_train": 699960,
+ "n_test": 299984,
+ "n_cols_train": 26,
+ "n_cols_test": 25,
+ "n_pos": 11689,
+ "rate": 0.016699525687182123,
+ "imbalance": 58,
+ "nulls_train": 0,
+ "nulls_test": 0,
+ "cat_cols": [
+  "merchant_category",
+  "card_type",
+  "auth_method",
+  "channel",
+  "device_type"
+ ],
+ "flag_cols": [
+  "is_new_merchant",
+  "is_foreign_transaction",
+  "used_vpn",
+  "ip_country_mismatch",
+  "billing_shipping_mismatch",
+  "is_ai_generated_scam_attempt"
+ ],
+ "num_cols": [
+  "amount_usd",
+  "hours_since_last_txn",
+  "txn_count_last_24h",
+  "distance_from_home_km",
+  "card_age_months",
+  "customer_age",
+  "account_balance_usd",
+  "cvv_retry_count",
+  "velocity_score",
+  "time_of_day_hour",
+  "day_of_week",
+  "merchant_risk_score",
+  "prior_disputes",
+  "is_foreign_transaction",
+  "is_new_merchant",
+  "used_vpn",
+  "ip_country_mismatch",
+  "billing_shipping_mismatch",
+  "is_ai_generated_scam_attempt"
+ ],
+ "n_num": 19,
+ "n_cat": 5,
+ "n_flag": 6,
+ "corr_top": [
+  [
+   "cvv_retry_count",
+   0.21228964924461527
+  ],
+  [
+   "ip_country_mismatch",
+   0.14828394079151833
+  ],
+  [
+   "merchant_risk_score",
+   0.12539123869284435
+  ],
+  [
+   "is_foreign_transaction",
+   0.11283192362908757
+  ],
+  [
+   "velocity_score",
+   0.10164964216349542
+  ],
+  [
+   "is_new_merchant",
+   0.10141248182753018
+  ],
+  [
+   "billing_shipping_mismatch",
+   0.10111492271273796
+  ],
+  [
+   "used_vpn",
+   0.07123483012942712
+  ],
+  [
+   "is_ai_generated_scam_attempt",
+   0.06071855195434906
+  ],
+  [
+   "txn_count_last_24h",
+   0.05803496050177258
+  ],
+  [
+   "customer_age",
+   0.05605133458311498
+  ],
+  [
+   "prior_disputes",
+   0.02364439375047005
+  ]
+ ],
+ "zones": {
+  "z1": {
+   "n": 12736,
+   "rate": 0.0
+  },
+  "z2": {
+   "n": 6051,
+   "rate": 0.0
+  },
+  "z3": {
+   "n": 17878,
+   "rate": 0.0
+  },
+  "z4": {
+   "n": 2484,
+   "rate": 0.0
+  },
+  "active": {
+   "n": 660811,
+   "rate": 0.017688870191325506
+  }
+ },
+ "cardinality": {
+  "merchant_category": 12,
+  "card_type": 5,
+  "auth_method": 5,
+  "channel": 5,
+  "device_type": 8
+ },
+ "n_submissions": 148,
+ "best_private": {
+  "submission": "submission_v59_best_single_cv.csv",
+  "private": 0.94949,
+  "public": 0.95293
+ },
+ "best_public": {
+  "submission": "sub_t1_s167_FINAL_S1_consensus_R2_R3_tight92.csv",
+  "private": 0.94595,
+  "public": 0.95804
+ }
+}
