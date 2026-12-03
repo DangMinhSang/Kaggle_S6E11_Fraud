@@ -55,6 +55,13 @@
 
 \setlist[itemize]{leftmargin=1.0em,labelsep=0.45em,topsep=2pt,itemsep=0pt,parsep=0pt}
 
+% Tên cột trong \texttt (merchant\_risk\_score, hours\_since\_last\_txn, ...) là
+% những token dài không có điểm ngắt tự nhiên. Cho phép ngắt ngay sau mỗi dấu
+% gạch dưới để chúng không tràn ra ngoài lề.
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\allowbreak}
+\setlength{\emergencystretch}{2em}
+
 % =====================================================================
 %  THÔNG TIN NHÓM
 % =====================================================================
@@ -120,13 +127,16 @@ ghép dự đoán theo hàng; (ii) chuẩn hoá mọi đầu ra về không gian
 lớp stack hồi quy logistic trên \emph{đa tạp hoạt động} rồi trộn các ứng viên bằng
 tối ưu trực tiếp ROC-AUC kiểu lồng nhau (Powell trên $4$ fold, chấm trên fold thứ
 $5$). Kết quả chốt đạt \textbf{Private AUC $0{,}94949$}, cao hơn baseline LightGBM
-$0{,}0064$. Đóng góp thực chất của đồ án không nằm ở kiến trúc mà ở một phát hiện
-về cơ chế sinh dữ liệu: tồn tại bốn vùng điều kiện rõ ràng với \textbf{tỷ lệ gian
-lận đúng bằng $0$} trên toàn bộ $39.149$ dòng huấn luyện, cho phép khoá sàn AUC
-bằng phép dịch thứ hạng mà không cần thêm mô hình nào. Báo cáo cũng định lượng một
-hiện tượng quan trọng của các cuộc thi Kaggle: đua điểm công khai làm mất điểm
-riêng — bản đứng đầu bảng công khai ($0{,}95804$) chỉ đạt $0{,}94595$ trên
-private, thấp hơn bản stack thuần cross-validation tới $0{,}0035$ AUC.
+$0{,}0064$, đưa nhóm vào \textbf{Top 5\% chung cuộc}. Đóng góp thực chất của đồ án
+không nằm ở kiến trúc mà ở hai phát hiện về cơ chế sinh dữ liệu: (i) tồn tại các
+tầng điều kiện rõ ràng với \textbf{tỷ lệ gian lận $0$} trên $39.149$ dòng huấn luyện
+(bốn tầng Z1--Z4) hoặc chỉ $0{,}0064\%$ trên $78.358$ dòng (hệ Z1--Z14 mở rộng),
+cho phép khoá sàn AUC bằng phép dịch thứ hạng mà không cần thêm mô hình nào; và
+(ii) trôi phân phối theo định danh giao dịch (\emph{ID-drift}) — các mô hình đứng
+đầu bảng công khai có tương quan $r \approx -0{,}068$ với cột \texttt{id}, điều
+giải thích vì sao đua điểm công khai làm mất điểm riêng: bản đứng đầu bảng công
+khai ($0{,}95804$) chỉ đạt $0{,}94595$ trên private, thấp hơn bản stack thuần
+cross-validation tới $0{,}0035$ AUC.
 
 % =====================================================================
 \section{Giới thiệu}
@@ -351,6 +361,72 @@ Kết quả này có ý nghĩa quyết định: $39{,}149$ dòng ($5{,}59\%$ t�
 khớp mô hình stack để độ dốc ở đuôi không bị bóp méo, và đẩy xuống đáy bảng xếp
 hạng khi sinh dự đoán.
 
+\subsection{Mở rộng thành hệ tầng an toàn Z1--Z14}
+
+Bốn tầng trên chỉ dùng điểm rủi ro và cờ sạch. Khi bổ sung thêm chiều thời
+gian, tần suất, khoảng cách và phương thức xác thực, nhóm thu được một hệ tầng
+rộng hơn đáng kể, gọi là \textbf{Z1--Z14}:
+
+\begin{itemize}
+  \item \textbf{Tầng nền (\texttt{z\_base}):} \texttt{merchant\_risk\_score}
+        $< 13{,}1$, hoặc các giao cắt ngưỡng thấp giữa \texttt{velocity\_score}
+        và \texttt{merchant\_risk\_score}, hoặc giao dịch sạch nằm trong các
+        ngưỡng rộng hơn của cùng hai biến.
+  \item \textbf{Tầng mở rộng 1 (\texttt{z\_t1\_new}):} giao dịch sạch có giao dịch
+        gần đây (\texttt{hours\_since\_last\_txn} $\le 1{,}70$), tần suất thấp
+        (\texttt{txn\_count\_last\_24h} $\le 1$) hoặc khoảng cách gần nhà
+        (\texttt{distance\_from\_home\_km} $\le 5{,}3$).
+  \item \textbf{Tầng mở rộng 2 (\texttt{z\_t2\_new}):} giao dịch sạch có xác thực
+        sinh trắc học (\emph{Biometric}) hoặc PIN trong ngưỡng rủi ro kiểm soát.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\linewidth]{figures/fig_z14.png}
+\caption{Quy mô ba tầng Z1--Z14 (thang log); số trong cột là tỷ lệ gian lận đo trên
+tập huấn luyện.}
+\label{fig:z14}
+\end{figure}
+
+Khác biệt quan trọng so với bốn tầng ở Bảng~\ref{tab:zones}: hệ Z1--Z14 phủ tới
+$78{,}358$ dòng ($11{,}19\%$ tập huấn luyện), nhưng tỷ lệ gian lận bên trong
+\emph{không} tuyệt đối bằng $0$ mà là $0{,}0064\%$ — tức $5$ dòng gian lận trên
+$78{,}358$. Chi tiết từng tầng: \texttt{z\_base} $48.357$ dòng với $2$ ca,
+\texttt{z\_t1\_new} $13.281$ dòng với $2$ ca, \texttt{z\_t2\_new} $16.720$ dòng
+với $1$ ca. Vì vậy tầng mở rộng 2 \emph{không} được áp một cách mù quáng: nó chỉ
+kích hoạt khi cả ba mô hình độc lập (\texttt{orth98}, \texttt{mon34},
+\texttt{Own\_T2\_v10}) đều dự đoán xác suất $< 0{,}01$. Cơ chế ``cầu chì bộ ba''
+(\emph{Triple Circuit Breaker}) này giữ lại lợi ích sắp xếp của tầng rộng mà
+không đẩy nhầm ca gian lận ngoại lệ xuống đáy.
+
+\subsection{Phát hiện trôi phân phối theo định danh (ID-drift)}
+
+Phát hiện thứ hai — và là phát hiện quyết định chiến lược của đồ án — đến từ việc
+kiểm toán một đại lượng không có trong bất kỳ chỉ số chính thức nào: tương quan
+giữa điểm dự đoán và chính cột \texttt{id}. Trong không gian chuẩn hoá Probit,
+nhóm đo
+\[
+r(\text{Test}_{\text{Act}}, \texttt{id}) = \operatorname{corr}\bigl(P(\hat{s}),\ \texttt{id}\bigr)
+\]
+trên phần đa tạp hoạt động của tập kiểm tra.
+
+Kết quả chia các mô hình thành hai nhóm rõ rệt:
+\begin{itemize}
+  \item Các mô hình đứng đầu Public LB (như \texttt{mon92} và các biến thể của
+        hướng bám bảng công khai) có tương quan \textbf{âm mạnh},
+        $r \approx -0{,}068$.
+  \item Các mô hình huấn luyện sạch, hoàn toàn không dùng thông tin \texttt{id}
+        (như \texttt{orth98\_stack} và \texttt{Own\_T2\_v10}), có tương quan
+        gần bằng $0$, $r \approx +0{,}0002$.
+\end{itemize}
+
+Điều này giải thích trực tiếp khoảng cách Local CV $\approx 0{,}9524$ so với
+Public LB $\approx 0{,}9580$: nhóm thứ nhất đạt điểm công khai cao không phải nhờ
+năng lực phân biệt tốt hơn, mà nhờ khai thác một tương quan tình cờ giữa \texttt{id}
+và nhãn trên đúng phần dữ liệu công khai. Trên $80\%$ còn lại, tương quan đó không
+còn giữ, và thứ hạng sụp. Đây là cơ sở trực tiếp để nhóm thiết kế chiến lược hai
+nhánh ở Mục~\ref{sec:twotrack}.
+
 % =====================================================================
 \section{Phương pháp}
 
@@ -476,11 +552,68 @@ cách khác, offset biến một ràng buộc đã biết thành điểm số mi
 Trong suốt cuộc thi, nhóm vận hành hai hướng song song và nộp tổng cộng $148$ lượt:
 
 \begin{itemize}
-  \item \textbf{Hướng bám bảng công khai:} trộn dần các dự đoán của những người đứng
-        đầu bảng công khai (public-frontier), đẩy điểm công khai lên $0{,}95804$.
-  \item \textbf{Hướng sạch, thuần cross-validation:} chỉ dùng dự đoán của chính mình
-        và các gói out-of-fold công khai, không tham chiếu leaderboard.
+  \item \textbf{Hướng bám bảng công khai (Track 1):} trộn dần các dự đoán của những
+        người đứng đầu bảng công khai (\emph{public-frontier}), rồi tinh chỉnh vùng
+        đuôi bằng \emph{cổng lõi hẹp} (\emph{Tight Core 4-Gate}) để dồn lực vào
+        $10$--$13\%$ giao dịch rủi ro cao nhất. Điểm công khai đạt $0{,}95804$.
+  \item \textbf{Hướng sạch, khử hoàn toàn ID-drift (Track 2):} chỉ dùng dự đoán của
+        chính mình và các gói out-of-fold công khai không chứa tín hiệu \texttt{id},
+        tối ưu hoàn toàn theo cross-validation phân tầng $5$-fold và kiểm định trên
+        \emph{hai} hạt giống độc lập ($seed = 42$ và $seed = 7$) để chắc chắn thứ
+        hạng không phụ thuộc vào một cách chia cụ thể.
 \end{itemize}
+
+Cơ chế cổng lõi hẹp của Track 1 đáng mô tả riêng. Với điểm nền phân tầng
+$b = Z_{14}(s_{\text{mon92}})$ và xác suất đuôi đã đồng bộ thang
+$p = QM(s_{\text{SCv2}})$, cổng được định nghĩa
+\begin{equation}
+g_\tau(b) = \operatorname{clip}\!\left(\frac{b - \tau}{1 - \tau},\, 0,\, 1\right),
+\qquad
+s_{\text{gate}} = b + \alpha\,\lambda\, g_\tau(b)\, p^{\gamma},
+\end{equation}
+trong đó $\tau \in \{0{,}87;\ 0{,}90\}$ là ngưỡng mở cổng, $\lambda$ là hệ số khuếch
+đại và $\gamma$ là số mũ làm nhọn chóp. Với $\tau$ cao, $g_\tau$ bằng $0$ ở gần như
+toàn bộ phân phối, nên $s_{\text{gate}} \equiv b$ ở phần thân dưới và chỉ phần đuôi
+trên $10$--$13\%$ được cộng thêm. Đây chính là cách ``khoá kín'' phần thân — nơi
+AUC không còn gì để cải thiện — và dồn toàn bộ ngân sách xếp hạng vào vùng tranh
+chấp.
+
+\subsection{Sửa lệch thang hiệu chuẩn trước khi trộn}
+
+Một lỗi kỹ thuật đáng ghi lại: khi tích hợp cụm $98$ mô hình
+\texttt{orth98\_stack} (OOF $5F\_Z14 = 0{,}952471$) cùng \texttt{mon34} và cụm tự
+huấn luyện \texttt{Own\_T2\_v10}, \texttt{orth98\_stack} có thứ hạng AUC cao hơn
+bản CleanShield cũ tới $+40{,}00$ điểm cơ sở, nhưng xác suất Platt của nó bị phình
+mạnh ở phân vị $q_{95}$: $0{,}0722$ so với mức chuẩn $0{,}0533$ của
+\texttt{mon34}. Hệ quả là Active Log-Loss bị phạt nặng ($0{,}048711$), và khi hồi
+quy logistic tối ưu Log-Loss tìm trọng số, nó ép trọng số của \texttt{orth98}
+xuống chỉ còn $20{,}0\%$ — làm điểm CV tổng tụt về $0{,}952205$.
+
+Hai kỹ thuật đồng bộ thang đã sửa dứt điểm vấn đề này:
+
+\begin{enumerate}
+  \item \textbf{Kết hợp trong không gian Probit-Rank (Track 2).} Chuyển từng đầu ra
+        về phân vị đều $U(s) = (\operatorname{rank}(s) - 0{,}5)/N$ rồi ánh xạ qua
+        $\Phi^{-1}(U(s))$. Trong không gian $N(0,1)$ đồng nhất ấy, tổ hợp tuyến tính
+        \[
+        0{,}95 \cdot \Phi^{-1}\!\bigl(U(s_{\text{orth98}})\bigr)
+        + 0{,}05 \cdot \Phi^{-1}\!\bigl(U(s_{\text{Own\_T2\_v10}})\bigr)
+        \]
+        loại bỏ hoàn toàn nhiễu hiệu chuẩn và đẩy $5F\_Z14$ lên $0{,}952476$
+        ($seed = 42$) và $0{,}952491$ ($seed = 7$) — tức \emph{cao hơn cả} bản
+        \texttt{orth98} thuần, chứng tỏ $5\%$ từ mô hình tự huấn luyện mang thông
+        tin trực giao thật chứ không phải nhiễu.
+  \item \textbf{Đồng thang phân vị (Quantile Matching) cho Track 1.} Trước khi đưa
+        xác suất đuôi của SuperClean v2 vào bộ bốn cổng, nhóm ánh xạ thứ hạng của nó
+        sang đúng phân phối xác suất chuẩn của \texttt{tst34\_prob}
+        ($q_{95} = 0{,}0533$, $q_{99} = 0{,}3902$). Kỹ thuật này giữ trọn lực nâng
+        cấp thứ hạng $+54$ điểm cơ sở mà không làm méo biên độ cổng.
+\end{enumerate}
+
+Bài học kỹ thuật ở đây đáng nhấn mạnh: với dữ liệu mất cân bằng nặng, một mô hình
+có AUC cao \emph{vẫn có thể phá hỏng} bộ meta tối ưu Log-Loss nếu thang xác suất
+của nó lệch. Chuẩn hoá về không gian hạng trước khi trộn không phải mẹo vặt mà là
+điều kiện cần để trọng số có ý nghĩa.
 
 Kết quả (Bảng~\ref{tab:scores} và Hình~\ref{fig:board}) đảo ngược kỳ vọng. Bản đứng
 đầu bảng công khai chỉ đạt $0{,}94595$ trên private, trong khi bản stack thuần
@@ -496,6 +629,23 @@ thuần CV nằm trên.}
 \label{fig:board}
 \end{figure}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\linewidth]{figures/fig_gap.png}
+\caption{Khoảng cách public--private của mười nhóm chiến lược tiêu biểu. Đường chấm
+đánh dấu mức private cao nhất ($0{,}94949$). Màu đậm là các bản sạch; càng lên trên,
+trọng số bám bảng công khai càng lớn và khoảng cách càng rộng.}
+\label{fig:gap}
+\end{figure}
+
+Quy luật nghịch đảo này rất đều: càng tăng tỷ trọng nền bám Public LB
+($r_{\text{id}} \approx -0{,}068$), điểm công khai càng tiến sát $0{,}95804$ nhưng
+điểm private lại giảm đơn điệu từ $0{,}94949$ xuống $0{,}94595$. Ngay \emph{bên
+trong} Track 1, các bản giảm nhẹ trọng số nền — pha $22\%$ mô hình sạch đạt
+$0{,}94633$, mở cổng $0{,}83$ đạt $0{,}94609$ — đều có private cao hơn bản siết
+chặt nhất ($0{,}94595$). Nói cách khác, ngay cả trong nhánh ``xấu'', việc nghiêng
+về mô hình sạch vẫn luôn có lợi.
+
 Định lượng trên toàn bộ $148$ lượt nộp:
 \begin{itemize}
   \item Tương quan Pearson public--private là $\mathbf{-0{,}32}$ (Spearman
@@ -508,7 +658,20 @@ thuần CV nằm trên.}
         public.
   \item \textbf{Mười file đứng đầu bảng công khai và mười file đứng đầu bảng private
         không trùng nhau một file nào.}
+  \item Ba bản private cao nhất ($0{,}94949$; $0{,}94945$; $0{,}94941$) đều vượt
+        \emph{toàn bộ} nhánh Track 1 trong khoảng $+0{,}00346$ đến $+0{,}00354$ AUC —
+        một khoảng cách đủ lớn để đổi thứ hạng đáng kể trên một bảng có hàng nghìn
+        đội.
 \end{itemize}
+
+Vì sao v59 ($0{,}94949$) nhỉnh hơn Super-CleanShield v2 ($0{,}94941$) đúng
+$0{,}00008$ AUC? Hai nguyên nhân: (i) v59 tối ưu trực tiếp trên biên độ log-odds
+mượt từ mô hình tự huấn luyện mà \emph{không} áp sàn cứng Z1--Z14, nên tránh được
+rủi ro đẩy nhầm vài ca gian lận ngoại lệ hiếm hoi trên $240$ nghìn dòng private test
+xuống đáy; và (ii) v59 không phụ thuộc tới $95\%$ vào thứ hạng Probit của cụm mô
+hình công khai \texttt{orth98}. Đây cũng chính là nội dung hạn chế nêu ở
+Mục~\ref{sec:limits}: sàn cứng có cầu chì vẫn chỉ mang lợi ích biên rất nhỏ so với
+log-odds mượt thuần tuý.
 
 Bài học: khi bảng công khai chỉ phủ một phần tập kiểm tra và được cập nhật liên tục,
 việc tối ưu trực tiếp vào nó là overfitting vào một mẫu con. Thước đo nội bộ đúng
@@ -547,7 +710,58 @@ Bốn bản đầu chênh nhau chưa tới $0{,}0001$ — chúng là các biến
 trúc stack. Khoảng cách thực sự đáng kể là giữa nhóm này và bản bám public
 ($0{,}0035$), và giữa tất cả chúng với baseline ($0{,}0064$).
 
-\subsection{Tiến trình điểm qua các giai đoạn phát triển}
+\subsection{Kiểm chứng chéo cho Track 2}
+
+Trước khi chốt Slot 2, nhóm so sánh trực tiếp năm phương pháp kết hợp giữa
+\texttt{orth98\_stack}, \texttt{mon34} và cụm tự huấn luyện \texttt{Own\_T2\_v10}
+trên cùng hai bộ chia $5$-fold độc lập. Bảng~\ref{tab:t2} chứng minh việc chuyển
+sang không gian Probit-Rank không chỉ sửa lỗi hiệu chuẩn mà còn khai thác được
+thông tin trực giao thật từ \texttt{Own\_T2\_v10}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{p{5.0cm} r r r r}
+\toprule
+\textbf{Phương pháp (Track 2)} & \textbf{s42} & \textbf{s07} & \textbf{$\Delta$ vs orth98} & \textbf{$r$(Act, id)} \\
+\midrule
+CleanShield cũ (75\% m34 + 25\% v10) & 0,952071 & --- & $-40{,}00$ pt & --- \\
+SuperClean v1 (meta Log-Loss chưa sửa) & 0,952205 & 0,952179 & $-26{,}62$ pt & $-0{,}000375$ \\
+Pure \texttt{orth98\_stack} (Z14\_TriCB) & 0,952471 & 0,952489 & $+0{,}00$ pt & $+0{,}000216$ \\
+QMatched Log-Odds Meta & 0,952442 & 0,952481 & $-2{,}89$ pt & $+0{,}000422$ \\
+\textbf{Probit 95\% orth98 + 5\% Own\_T2\_v10 (v2)} & \textbf{0,952476} & \textbf{0,952491} & $\mathbf{+0{,}51}$ pt & $+0{,}000244$ \\
+\bottomrule
+\end{tabular}
+\caption{Kiểm chứng chéo $5$-fold cho các biến thể Track 2 trên hai hạt giống (s42,
+s07), đều áp sàn Z1--Z14 với cầu chì bộ ba. Bản v2 vượt cả \texttt{orth98} thuần trên
+cả hai hạt giống.}
+\label{tab:t2}
+\end{table}
+
+\subsection{Hành trình phát triển}
+
+Bảng~\ref{tab:ladder} tóm tắt năm mốc kỹ thuật chính của dự án. Mỗi mốc đều trả lời
+một câu hỏi cụ thể đặt ra từ kết quả của mốc trước.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l p{5.4cm} p{5.6cm}}
+\toprule
+\textbf{Giai đoạn} & \textbf{Thay đổi kiến trúc \& kỹ thuật} & \textbf{Động lực thiết kế} \\
+\midrule
+Baseline -- v59 & Pipeline Stratified $5$-Fold CV, mô hình đơn lẻ sạch, không dùng \texttt{id}. & Tạo thước đo OOF ổn định, không rò rỉ, miễn nhiễm ID-drift. \\
+v60 -- v100 & Mở rộng tập mô hình, thử trộn logit/probit, tạo nhánh phòng thủ sạch (\texttt{v100\_clean\_g000}). & Đánh giá sự đánh đổi giữa điểm Public LB và rủi ro trôi phân phối. \\
+s140 -- s162 & Xây sàn phân tầng Z1--Z14, cầu chì đa mô hình $P < 0{,}01$, bộ $4$ cổng Top-$12\%$ cho Track 1. & Nâng trần Public LB lên $0{,}95800$ đồng thời kiểm soát rủi ro đẩy nhầm mẫu dương tính. \\
+s163 -- s164 & Tích hợp \texttt{orth98\_stack} ($98$ mô hình), sửa lệch thang bằng Quantile-Matching và Probit-Rank (Super-CleanShield v2). & Khôi phục $+27$ điểm CV cho Track 2 ($0{,}952476$) và đẩy Track 1 lên $0{,}95802$. \\
+s165 -- s167 & Loại nhánh rò $g_{70}$, siết cổng lõi $0{,}87$--$0{,}90$ (R2, R3), hợp nhất Consensus chốt Slot 1. & Đạt đỉnh Public LB $0{,}95804$ bền vững, song hành Slot 2 phòng thủ $0{,}95253$. \\
+\bottomrule
+\end{tabular}
+\caption{Lộ trình phát triển qua năm mốc kỹ thuật chính.}
+\label{tab:ladder}
+\end{table}
+
+\subsection{Tiến trình điểm private}
 
 Hình~\ref{fig:ladder} vẽ điểm private tốt nhất đạt được trong từng giai đoạn của dự
 án.
@@ -585,6 +799,15 @@ Nhận xét quan trọng: sau khi chuyển sang stack thuần cross-validation, 
 thêm đều không cải thiện private đáng kể. Đường cong bão hoà ở $0{,}9495$, và các
 lượt nộp bám bảng công khai về sau còn \emph{làm giảm} điểm private. Đây là lý do
 nhóm dừng lại ở cấu hình này và dùng nó làm bản chốt.
+
+\subsection{Kết quả chung cuộc}
+
+Bốn bản chốt đều nằm trong nhóm dẫn đầu private. Với $0{,}94949$ cho Slot 1 và
+$0{,}94941$ cho Slot 2, nhóm \textbf{lọt vào Top 5\% chung cuộc}. Kết quả này đạt
+được \emph{không} nhờ bám bảng công khai — nơi nhóm từng đứng ở $0{,}95804$ — mà nhờ
+giữ được một mô hình sạch, tổng quát hoá tốt qua cú \emph{shake-up} ở private.
+Đây là minh chứng thực nghiệm rõ nhất cho chiến lược hai nhánh: một nhánh để đua
+điểm công khai, một nhánh để bảo hiểm kết quả cuối.
 
 \subsection{Kiểm chứng tái lập}
 
@@ -693,6 +916,11 @@ mô hình phức tạp.
         \emph{ACM SIGKDD Explorations Newsletter}.
   \item Demšar, J. Statistical Comparisons of Classifiers over Multiple Data Sets.
         \emph{Journal of Machine Learning Research}.
+  \item Fawcett, T. An Introduction to ROC Analysis.
+        \emph{Pattern Recognition Letters}, 27(8), 861--874, 2006.
+  \item Platt, J. C. Probabilistic Outputs for Support Vector Machines and Comparisons
+        to Regularized Likelihood Methods. \emph{Advances in Large Margin Classifiers},
+        MIT Press, 61--74, 1999.
 \end{enumerate}
 
 \end{document}

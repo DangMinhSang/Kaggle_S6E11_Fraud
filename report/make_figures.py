@@ -58,17 +58,19 @@ def save(fig, name):
 
 
 # ---------------------------------------------------------------- fig_fraud_rate
-fig, ax = plt.subplots(figsize=(2.9, 1.5))
+fig, ax = plt.subplots(figsize=(2.9, 1.6))
 counts = [int((y == 0).sum()), int((y == 1).sum())]
-bars = ax.bar(["Bình thường (0)", "Gian lận (1)"], counts, width=0.55,
+labels = ["Bình thường (0)", "Gian lận (1)"]
+bars = ax.bar(labels, counts, width=0.55,
               color=["0.75", "0.25"], edgecolor="black", linewidth=0.6)
 ax.set_ylabel("Số giao dịch")
 ax.set_yscale("log")
+ax.set_ylim(1e3, counts[0] * 200)
 for b, c in zip(bars, counts):
-    ax.text(b.get_x() + b.get_width() / 2, c * 1.15, f"{c:,}",
+    ax.text(b.get_x() + b.get_width() / 2, c * 1.25, f"{c:,}",
             ha="center", va="bottom", fontsize=7)
-ax.set_ylim(1e3, counts[0] * 40)
-ax.text(1, counts[1] * 2.2, "1.6699%", ha="center", fontsize=7)
+ax.text(1, counts[1] * 0.30, "1.6699%", ha="center", va="center", fontsize=6.5,
+        color="white")
 save(fig, "fig_fraud_rate.png")
 
 # ------------------------------------------------------- fig_risk_scatter
