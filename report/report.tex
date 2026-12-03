@@ -118,25 +118,25 @@ BÁO CÁO ĐỒ ÁN MÔN HỌC\par}
 Cuộc thi \emph{Kaggle S6E11: Predicting Credit Card Fraud} đặt ra bài toán phát hiện
 gian lận thẻ tín dụng dưới dạng xếp hạng: với mỗi giao dịch, cho điểm số thể hiện
 mức độ đáng ngờ, đánh giá bằng ROC-AUC trên một tập kiểm tra mà chỉ một phần được
-công bố công khai trong lúc thi đấu. Trên $699{,}960$ giao dịch huấn luyện với
-$11{,}689$ dòng gian lận ($1{,}6699\%$) và $299{,}984$ giao dịch kiểm tra, nhóm
+công bố công khai trong lúc thi đấu. Trên $699,960$ giao dịch huấn luyện với
+$11,689$ dòng gian lận ($1.6699\%$) và $299,984$ giao dịch kiểm tra, nhóm
 xây dựng một hệ thống kết hợp ba tầng: (i) hơn $200$ mô hình nền thuộc bảy họ thuật
 toán, tất cả huấn luyện trên \emph{một} phân hoạch $5$-fold dùng chung để có thể
 ghép dự đoán theo hàng; (ii) chuẩn hoá mọi đầu ra về không gian thứ hạng
 (probit/logit) theo từng fold, triệt tiêu trôi hiệu chuẩn giữa các fold; (iii) một
 lớp stack hồi quy logistic trên \emph{đa tạp hoạt động} rồi trộn các ứng viên bằng
 tối ưu trực tiếp ROC-AUC kiểu lồng nhau (Powell trên $4$ fold, chấm trên fold thứ
-$5$). Kết quả chốt đạt \textbf{Private AUC $0{,}94949$}, cao hơn baseline LightGBM
-$0{,}0064$, đưa nhóm vào \textbf{Top 5\% chung cuộc}. Đóng góp thực chất của đồ án
+$5$). Kết quả chốt đạt \textbf{Private AUC $0.94949$}, cao hơn baseline LightGBM
+$0.0064$, đưa nhóm vào \textbf{Top 5\% chung cuộc}. Đóng góp thực chất của đồ án
 không nằm ở kiến trúc mà ở hai phát hiện về cơ chế sinh dữ liệu: (i) tồn tại các
-tầng điều kiện rõ ràng với \textbf{tỷ lệ gian lận $0$} trên $39.149$ dòng huấn luyện
-(bốn tầng Z1--Z4) hoặc chỉ $0{,}0064\%$ trên $78.358$ dòng (hệ Z1--Z14 mở rộng),
+tầng điều kiện rõ ràng với \textbf{tỷ lệ gian lận $0$} trên $39,149$ dòng huấn luyện
+(bốn tầng Z1--Z4) hoặc chỉ $0.0064\%$ trên $78,358$ dòng (hệ Z1--Z14 mở rộng),
 cho phép khoá sàn AUC bằng phép dịch thứ hạng mà không cần thêm mô hình nào; và
 (ii) trôi phân phối theo định danh giao dịch (\emph{ID-drift}) — các mô hình đứng
-đầu bảng công khai có tương quan $r \approx -0{,}068$ với cột \texttt{id}, điều
+đầu bảng công khai có tương quan $r \approx -0.068$ với cột \texttt{id}, điều
 giải thích vì sao đua điểm công khai làm mất điểm riêng: bản đứng đầu bảng công
-khai ($0{,}95804$) chỉ đạt $0{,}94595$ trên private, thấp hơn bản stack thuần
-cross-validation tới $0{,}0035$ AUC.
+khai ($0.95804$) chỉ đạt $0.94595$ trên private, thấp hơn bản stack thuần
+cross-validation tới $0.0035$ AUC.
 
 % =====================================================================
 \section{Giới thiệu}
@@ -152,7 +152,7 @@ Bài toán có ba thách thức chính, và mỗi thách thức dẫn tới mộ
 trong phương pháp:
 
 \begin{itemize}
-  \item \textbf{Mất cân bằng cực đại.} Chỉ $11{,}689$ trong $699{,}960$ dòng huấn
+  \item \textbf{Mất cân bằng cực đại.} Chỉ $11,689$ trong $699,960$ dòng huấn
         luyện là gian lận, tỷ lệ $1:58$. Với AUC, đây không phải vấn đề của ngưỡng
         quyết định mà là vấn đề của \emph{thứ hạng ở đuôi phân phối}: chỉ vài nghìn
         dòng đầu tiên thực sự quyết định điểm. Hệ quả là mọi phép biến đổi đơn điệu
@@ -188,10 +188,10 @@ cấu trúc.
 \toprule
 \textbf{Thuộc tính} & \textbf{Train} & \textbf{Test} \\
 \midrule
-Số dòng                    & 699.960 & 299.984 \\
+Số dòng                    & 699,960 & 299,984 \\
 Số cột                     & 26      & 25 \\
-Số dòng gian lận           & 11.689  & --- \\
-Tỷ lệ gian lận             & 1,6699\% & --- \\
+Số dòng gian lận           & 11,689  & --- \\
+Tỷ lệ gian lận             & 1.6699\% & --- \\
 Giá trị thiếu              & 0       & 0 \\
 \bottomrule
 \end{tabular}
@@ -199,7 +199,7 @@ Giá trị thiếu              & 0       & 0 \\
 \label{tab:data}
 \end{table}
 
-Hai mươi tư đặc trưng chia thành bốn nhóm chức năng:
+Hai mươi tư đặc trưng chia thành năm nhóm chức năng:
 
 \begin{itemize}
   \item \textbf{Điểm rủi ro} (3): \texttt{merchant\_risk\_score},
@@ -221,13 +221,13 @@ Hai mươi tư đặc trưng chia thành bốn nhóm chức năng:
 \end{itemize}
 
 Mức mất cân bằng $1:58$ được minh hoạ ở Hình~\ref{fig:rate}. Với AUC, điều này có
-nghĩa là một mô hình xếp sai vài trăm dòng ở đuôi trên vẫn có thể mất $0{,}002$
+nghĩa là một mô hình xếp sai vài trăm dòng ở đuôi trên vẫn có thể mất $0.002$
 điểm, trong khi độ chính xác ở phần thân phân phối gần như không ảnh hưởng.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.42\linewidth]{figures/fig_fraud_rate.png}
-\caption{Phân phối nhãn (thang log). Nhãn gian lận chỉ chiếm $1{,}6699\%$.}
+\caption{Phân phối nhãn (thang log). Nhãn gian lận chỉ chiếm $1.6699\%$.}
 \label{fig:rate}
 \end{figure}
 
@@ -238,8 +238,8 @@ cao hơn một dòng bình thường được chọn ngẫu nhiên:
 \[
 \mathrm{AUC} = \Pr\bigl(\hat{s}(x^{+}) > \hat{s}(x^{-})\bigr),
 \]
-với $\hat{s}$ là điểm số mô hình. Giá trị $0{,}5$ tương đương đoán ngẫu nhiên,
-$1{,}0$ là xếp hạng hoàn hảo. Chỉ số này \emph{chỉ} phụ thuộc vào thứ tự, không
+với $\hat{s}$ là điểm số mô hình. Giá trị $0.5$ tương đương đoán ngẫu nhiên,
+$1.0$ là xếp hạng hoàn hảo. Chỉ số này \emph{chỉ} phụ thuộc vào thứ tự, không
 phụ thuộc vào giá trị xác suất tuyệt đối. Đây không phải chi tiết kỹ thuật nhỏ: hệ
 quả trực tiếp là mọi phép biến đổi đơn điệu (logit, probit, hạng) đều bảo toàn
 AUC, nên các mô hình có thang điểm hoàn toàn khác nhau vẫn trộn được với nhau miễn
@@ -264,18 +264,18 @@ Bảng~\ref{tab:corr} và Hình~\ref{fig:corr} liệt kê mười hai đặc tr�
 \toprule
 \textbf{Đặc trưng} & \textbf{r} & \textbf{Diễn giải} \\
 \midrule
-{\ttfamily cvv\_retry\_count}             & $+0{,}2123$ & Thử CVV sai nhiều lần là tín hiệu mạnh nhất \\
-{\ttfamily ip\_country\_mismatch}         & $+0{,}1483$ & IP khác quốc gia với thẻ \\
-{\ttfamily merchant\_risk\_score}         & $+0{,}1254$ & Điểm rủi ro người bán \\
-{\ttfamily is\_foreign\_transaction}      & $+0{,}1128$ & Giao dịch nước ngoài \\
-{\ttfamily velocity\_score}               & $+0{,}1016$ & Tốc độ giao dịch bất thường \\
-{\ttfamily is\_new\_merchant}             & $+0{,}1014$ & Người bán mới \\
-{\ttfamily billing\_shipping\_mismatch}   & $+0{,}1011$ & Địa chỉ thanh toán khác giao hàng \\
-{\ttfamily used\_vpn}                     & $+0{,}0712$ & Dùng VPN \\
-{\ttfamily is\_ai\_generated\_scam\_attempt} & $+0{,}0607$ & Dấu hiệu kịch bản lừa đảo do AI sinh \\
-{\ttfamily txn\_count\_last\_24h}          & $+0{,}0580$ & Mật độ giao dịch \\
-{\ttfamily customer\_age}                  & $+0{,}0561$ & Tuổi khách hàng \\
-{\ttfamily prior\_disputes}                & $+0{,}0236$ & Tranh chấp trước đây \\
+{\ttfamily cvv\_retry\_count}             & $+0.2123$ & Thử CVV sai nhiều lần là tín hiệu mạnh nhất \\
+{\ttfamily ip\_country\_mismatch}         & $+0.1483$ & IP khác quốc gia với thẻ \\
+{\ttfamily merchant\_risk\_score}         & $+0.1254$ & Điểm rủi ro người bán \\
+{\ttfamily is\_foreign\_transaction}      & $+0.1128$ & Giao dịch nước ngoài \\
+{\ttfamily velocity\_score}               & $+0.1016$ & Tốc độ giao dịch bất thường \\
+{\ttfamily is\_new\_merchant}             & $+0.1014$ & Người bán mới \\
+{\ttfamily billing\_shipping\_mismatch}   & $+0.1011$ & Địa chỉ thanh toán khác giao hàng \\
+{\ttfamily used\_vpn}                     & $+0.0712$ & Dùng VPN \\
+{\ttfamily is\_ai\_generated\_scam\_attempt} & $+0.0607$ & Dấu hiệu kịch bản lừa đảo do AI sinh \\
+{\ttfamily txn\_count\_last\_24h}          & $+0.0580$ & Mật độ giao dịch \\
+{\ttfamily customer\_age}                  & $+0.0561$ & Tuổi khách hàng \\
+{\ttfamily prior\_disputes}                & $+0.0236$ & Tranh chấp trước đây \\
 \bottomrule
 \end{tabular}
 \caption{Tương quan point-biserial của các đặc trưng số với nhãn \texttt{is\_fraud}.}
@@ -293,7 +293,7 @@ Hai quan sát định hướng toàn bộ phần feature engineering. Thứ nh�
 \texttt{cvv\_retry\_count} và \texttt{prior\_disputes} mang nghĩa ``lịch sử xấu''
 và tương quan cùng chiều với gian lận, nhưng biên độ khiêm tốn — không đặc trưng
 đơn lẻ nào đủ để phân loại. Thứ hai, sáu cờ nhị phân có tương quan dương nhưng nhỏ
-(từ $+0{,}06$ đến $+0{,}15$), gợi ý rằng chúng hữu ích hơn khi \emph{kết hợp} với
+(từ $+0.06$ đến $+0.15$), gợi ý rằng chúng hữu ích hơn khi \emph{kết hợp} với
 điểm rủi ro so với khi dùng riêng lẻ; đây là cơ sở cho các đặc trưng tương tác ở
 Mục~\ref{sec:fe}.
 
@@ -308,8 +308,9 @@ dữ liệu, và nó trở thành đòn bẩy lớn nhất của đồ án (Mụ
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.44\linewidth]{figures/fig_risk_scatter.png}
-\caption{Mẫu $40.000$ dòng trên đa tạp hoạt động. Không có điểm gian lận nào nằm
-bên trái đường $r = 13{,}1$.}
+\caption{Mẫu $40,000$ dòng từ \emph{toàn bộ} tập huấn luyện (không lọc theo đa tạp
+hoạt động). Không có điểm gian lận nào nằm bên trái đường $r = 13.1$, kể cả phần
+đã bị đẩy xuống đáy bởi sàn Z1.}
 \label{fig:scatter}
 \end{figure}
 
@@ -326,13 +327,13 @@ Mở rộng kiểm tra sang sáu cờ nhị phân và hai biến lịch sử
 \toprule
 \textbf{Tầng} & \textbf{Điều kiện} & \multicolumn{1}{r}{\textbf{Số dòng}} & \multicolumn{1}{r}{\textbf{Tỷ lệ gian lận}} \\
 \midrule
-Z1 & $r < 13{,}1$ & 12.736 & $0{,}0000\%$ \\
-Z2 & $v \le 4{,}1$ và $r \le 20{,}0$ & 6.051 & $0{,}0000\%$ \\
-Z3 & sạch và $v \le 4{,}1$ và $r \le 33{,}8$ & 17.878 & $0{,}0000\%$ \\
-Z4 & sạch và $v \le 6{,}0$ và $r \le 25{,}0$ & 2.484 & $0{,}0000\%$ \\
+Z1 & $r < 13.1$ & 12,736 & $0.0000\%$ \\
+Z2 & $v \le 4.1$ và $r \le 20.0$ & 6,051 & $0.0000\%$ \\
+Z3 & sạch và $v \le 4.1$ và $r \le 33.8$ & 17,878 & $0.0000\%$ \\
+Z4 & sạch và $v \le 6.0$ và $r \le 25.0$ & 2,484 & $0.0000\%$ \\
 \midrule
-\multicolumn{2}{l}{Tổng bốn tầng (khoá sàn)} & 39.149 & $0{,}0000\%$ \\
-\multicolumn{2}{l}{Đa tạp hoạt động}        & 660.811 & $1{,}7689\%$ \\
+\multicolumn{2}{l}{Tổng bốn tầng (khoá sàn)} & 39,149 & $0.0000\%$ \\
+\multicolumn{2}{l}{Đa tạp hoạt động}        & 660,811 & $1.7689\%$ \\
 \bottomrule
 \end{tabular}
 \caption{Các tầng không gian lận. $r$ là \texttt{merchant\_risk\_score}, $v$ là
@@ -351,11 +352,11 @@ Z4 & sạch và $v \le 6{,}0$ và $r \le 25{,}0$ & 2.484 & $0{,}0000\%$ \\
 \includegraphics[width=\linewidth]{figures/fig_zone_rate.png}
 \end{minipage}
 \caption{Quy mô các tầng (thang log) và tỷ lệ gian lận theo tầng. Bốn tầng đầu
-đúng bằng $0$, chỉ đa tạp hoạt động còn lại $1{,}77\%$.}
+đúng bằng $0$, chỉ đa tạp hoạt động còn lại $1.77\%$.}
 \label{fig:zones}
 \end{figure}
 
-Kết quả này có ý nghĩa quyết định: $39{,}149$ dòng ($5{,}59\%$ tập huấn luyện)
+Kết quả này có ý nghĩa quyết định: $39,149$ dòng ($5.59\%$ tập huấn luyện)
 \emph{chắc chắn} không phải gian lận. Nhóm không loại chúng khỏi dữ liệu huấn luyện
 — điều đó sẽ làm méo phân phối điểm — mà dùng chúng theo hai cách: loại khỏi bước
 khớp mô hình stack để độ dốc ở đuôi không bị bóp méo, và đẩy xuống đáy bảng xếp
@@ -369,13 +370,13 @@ rộng hơn đáng kể, gọi là \textbf{Z1--Z14}:
 
 \begin{itemize}
   \item \textbf{Tầng nền (\texttt{z\_base}):} \texttt{merchant\_risk\_score}
-        $< 13{,}1$, hoặc các giao cắt ngưỡng thấp giữa \texttt{velocity\_score}
+        $< 13.1$, hoặc các giao cắt ngưỡng thấp giữa \texttt{velocity\_score}
         và \texttt{merchant\_risk\_score}, hoặc giao dịch sạch nằm trong các
         ngưỡng rộng hơn của cùng hai biến.
   \item \textbf{Tầng mở rộng 1 (\texttt{z\_t1\_new}):} giao dịch sạch có giao dịch
-        gần đây (\texttt{hours\_since\_last\_txn} $\le 1{,}70$), tần suất thấp
+        gần đây (\texttt{hours\_since\_last\_txn} $\le 1.70$), tần suất thấp
         (\texttt{txn\_count\_last\_24h} $\le 1$) hoặc khoảng cách gần nhà
-        (\texttt{distance\_from\_home\_km} $\le 5{,}3$).
+        (\texttt{distance\_from\_home\_km} $\le 5.3$).
   \item \textbf{Tầng mở rộng 2 (\texttt{z\_t2\_new}):} giao dịch sạch có xác thực
         sinh trắc học (\emph{Biometric}) hoặc PIN trong ngưỡng rủi ro kiểm soát.
 \end{itemize}
@@ -383,19 +384,19 @@ rộng hơn đáng kể, gọi là \textbf{Z1--Z14}:
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.46\linewidth]{figures/fig_z14.png}
-\caption{Quy mô ba tầng Z1--Z14 (thang log); số trong cột là tỷ lệ gian lận đo trên
-tập huấn luyện.}
+\caption{Quy mô ba tầng Z1--Z14 (thang log). Số \emph{bên trong} mỗi cột là số dòng;
+số in nghiêng \emph{trên đỉnh} cột là tỷ lệ gian lận đo trên tập huấn luyện.}
 \label{fig:z14}
 \end{figure}
 
 Khác biệt quan trọng so với bốn tầng ở Bảng~\ref{tab:zones}: hệ Z1--Z14 phủ tới
-$78{,}358$ dòng ($11{,}19\%$ tập huấn luyện), nhưng tỷ lệ gian lận bên trong
-\emph{không} tuyệt đối bằng $0$ mà là $0{,}0064\%$ — tức $5$ dòng gian lận trên
-$78{,}358$. Chi tiết từng tầng: \texttt{z\_base} $48.357$ dòng với $2$ ca,
-\texttt{z\_t1\_new} $13.281$ dòng với $2$ ca, \texttt{z\_t2\_new} $16.720$ dòng
+$78,358$ dòng ($11.19\%$ tập huấn luyện), nhưng tỷ lệ gian lận bên trong
+\emph{không} tuyệt đối bằng $0$ mà là $0.0064\%$ — tức $5$ dòng gian lận trên
+$78,358$. Chi tiết từng tầng: \texttt{z\_base} $48,357$ dòng với $2$ ca,
+\texttt{z\_t1\_new} $13,281$ dòng với $2$ ca, \texttt{z\_t2\_new} $16,720$ dòng
 với $1$ ca. Vì vậy tầng mở rộng 2 \emph{không} được áp một cách mù quáng: nó chỉ
 kích hoạt khi cả ba mô hình độc lập (\texttt{orth98}, \texttt{mon34},
-\texttt{Own\_T2\_v10}) đều dự đoán xác suất $< 0{,}01$. Cơ chế ``cầu chì bộ ba''
+\texttt{Own\_T2\_v10}) đều dự đoán xác suất $< 0.01$. Cơ chế ``cầu chì bộ ba''
 (\emph{Triple Circuit Breaker}) này giữ lại lợi ích sắp xếp của tầng rộng mà
 không đẩy nhầm ca gian lận ngoại lệ xuống đáy.
 
@@ -403,8 +404,9 @@ không đẩy nhầm ca gian lận ngoại lệ xuống đáy.
 
 Phát hiện thứ hai — và là phát hiện quyết định chiến lược của đồ án — đến từ việc
 kiểm toán một đại lượng không có trong bất kỳ chỉ số chính thức nào: tương quan
-giữa điểm dự đoán và chính cột \texttt{id}. Trong không gian chuẩn hoá Probit,
-nhóm đo
+giữa điểm dự đoán và chính cột \texttt{id}. Gọi $\hat{s}$ là điểm số mô hình và
+$P(\cdot)$ là phép biến đổi Probit của thứ hạng (định nghĩa đầy đủ ở
+Mục~\ref{sec:fold}), nhóm đo
 \[
 r(\text{Test}_{\text{Act}}, \texttt{id}) = \operatorname{corr}\bigl(P(\hat{s}),\ \texttt{id}\bigr)
 \]
@@ -414,14 +416,14 @@ Kết quả chia các mô hình thành hai nhóm rõ rệt:
 \begin{itemize}
   \item Các mô hình đứng đầu Public LB (như \texttt{mon92} và các biến thể của
         hướng bám bảng công khai) có tương quan \textbf{âm mạnh},
-        $r \approx -0{,}068$.
+        $r \approx -0.068$.
   \item Các mô hình huấn luyện sạch, hoàn toàn không dùng thông tin \texttt{id}
         (như \texttt{orth98\_stack} và \texttt{Own\_T2\_v10}), có tương quan
-        gần bằng $0$, $r \approx +0{,}0002$.
+        gần bằng $0$, $r \approx +0.0002$.
 \end{itemize}
 
-Điều này giải thích trực tiếp khoảng cách Local CV $\approx 0{,}9524$ so với
-Public LB $\approx 0{,}9580$: nhóm thứ nhất đạt điểm công khai cao không phải nhờ
+Điều này giải thích trực tiếp khoảng cách Local CV $\approx 0.9524$ so với
+Public LB $\approx 0.9580$: nhóm thứ nhất đạt điểm công khai cao không phải nhờ
 năng lực phân biệt tốt hơn, mà nhờ khai thác một tương quan tình cờ giữa \texttt{id}
 và nhãn trên đúng phần dữ liệu công khai. Trên $80\%$ còn lại, tương quan đó không
 còn giữ, và thứ hạng sụp. Đây là cơ sở trực tiếp để nhóm thiết kế chiến lược hai
@@ -478,7 +480,7 @@ tích dữ liệu ở Mục~2.3 thay vì từ template:
 Với các biến phân loại, nhóm dùng \emph{target encoding làm mượt theo từng fold}
 (công thức $(\text{count}\cdot\text{mean} + \alpha\cdot\mu)/(\text{count}+\alpha)$,
 $\alpha = 20$), tuyệt đối không dùng nhãn của fold đang chấm. Với mô hình nền
-LightGBM, bước này nâng OOF AUC từ $0{,}945821$ lên $0{,}94678$ trên private.
+LightGBM, bước này nâng điểm private từ $0.94313$ (baseline) lên $0.94678$.
 
 \subsection{Chuẩn hoá theo fold}
 \label{sec:fold}
@@ -493,8 +495,8 @@ cục xấp xỉ AUC thật, nhưng trung bình $5$ fold lại thấp hơn đán
 một hằng số dịch riêng — điều này xảy ra khi mô hình được hiệu chuẩn trên từng fold
 chứ không trên toàn cục. Nhóm chuẩn hoá bằng cách biến đổi từng fold độc lập:
 \begin{equation}
-U(v) = \frac{\text{rank}(v) - 0{,}5}{n}, \qquad
-L(v) = \frac{\operatorname{logit}\bigl(U(v)\bigr)}{1{,}8138}, \qquad
+U(v) = \frac{\text{rank}(v) - 0.5}{n}, \qquad
+L(v) = \frac{\operatorname{logit}\bigl(U(v)\bigr)}{1.8138}, \qquad
 P(v) = \Phi^{-1}\bigl(U(v)\bigr),
 \end{equation}
 với $n$ là số dòng trong fold. Ba không gian này (hạng-logit, probit, logit thô)
@@ -506,12 +508,14 @@ biến đổi đều đơn điệu nên không làm thay đổi AUC của từng
 Ba bước chính của tầng stack:
 
 \begin{itemize}
-  \item \textbf{Lọc và khử trùng.} Giữ các thành viên có OOF AUC $\ge 0{,}90$; loại
-        các bản gần trùng nhau (tương quan $> 0{,}99995$ trên mẫu $60.000$ dòng) để
-        ma trận không suy biến. Từ $280$ cặp ban đầu còn $160$ mô hình công khai và
-        $97$ mô hình nội bộ.
+  \item \textbf{Lọc và khử trùng.} Giữ các thành viên có OOF AUC $\ge 0.90$; loại
+        các bản gần trùng nhau (tương quan $> 0.99995$ trên mẫu $60,000$ dòng) để
+        ma trận không suy biến. Từ $280$ cặp dự đoán ban đầu còn $160$ mô hình công
+        khai và $97$ mô hình nội bộ, tức $257$ mô hình. Mỗi mô hình chiếm hai tệp
+        (out-of-fold và test), nên tổng cộng tương ứng $531$ tệp dự đoán được đóng
+        băng bằng SHA256 cho bước tái lập.
   \item \textbf{Hồi quy logistic trên đa tạp hoạt động.} Khớp $L_2$ logistic
-        \emph{chỉ trên $660.811$ dòng hoạt động}. Loại $39.149$ dòng không gian lận
+        \emph{chỉ trên $660,811$ dòng hoạt động}. Loại $39,149$ dòng không gian lận
         khỏi bước khớp là quyết định then chốt: nếu giữ chúng, hệ số hồi quy bị kéo
         về phía một vùng mà nhãn không đổi, làm nhòe độ dốc ở đuôi nơi AUC thực sự
         được đo.
@@ -541,7 +545,7 @@ U(s_i) - 6, & i \in Z_2,\\
 U(s_i) - 8, & i \in Z_1,
 \end{cases}
 \end{equation}
-rồi lấy hạng của \texttt{full} lần cuối. Vì $39.149$ dòng này có tỷ lệ gian lận
+rồi lấy hạng của \texttt{full} lần cuối. Vì $39,149$ dòng này có tỷ lệ gian lận
 đúng bằng $0$, việc đẩy chúng xuống đáy \emph{không thể làm giảm} AUC trên phân phối
 huấn luyện, trong khi giải phóng toàn bộ sức phân biệt cho đa tạp hoạt động. Nói
 cách khác, offset biến một ràng buộc đã biết thành điểm số miễn phí.
@@ -555,7 +559,7 @@ Trong suốt cuộc thi, nhóm vận hành hai hướng song song và nộp tổ
   \item \textbf{Hướng bám bảng công khai (Track 1):} trộn dần các dự đoán của những
         người đứng đầu bảng công khai (\emph{public-frontier}), rồi tinh chỉnh vùng
         đuôi bằng \emph{cổng lõi hẹp} (\emph{Tight Core 4-Gate}) để dồn lực vào
-        $10$--$13\%$ giao dịch rủi ro cao nhất. Điểm công khai đạt $0{,}95804$.
+        $10$--$13\%$ giao dịch rủi ro cao nhất. Điểm công khai đạt $0.95804$.
   \item \textbf{Hướng sạch, khử hoàn toàn ID-drift (Track 2):} chỉ dùng dự đoán của
         chính mình và các gói out-of-fold công khai không chứa tín hiệu \texttt{id},
         tối ưu hoàn toàn theo cross-validation phân tầng $5$-fold và kiểm định trên
@@ -571,7 +575,7 @@ g_\tau(b) = \operatorname{clip}\!\left(\frac{b - \tau}{1 - \tau},\, 0,\, 1\right
 \qquad
 s_{\text{gate}} = b + \alpha\,\lambda\, g_\tau(b)\, p^{\gamma},
 \end{equation}
-trong đó $\tau \in \{0{,}87;\ 0{,}90\}$ là ngưỡng mở cổng, $\lambda$ là hệ số khuếch
+trong đó $\tau \in \{0.87;\ 0.90\}$ là ngưỡng mở cổng, $\lambda$ là hệ số khuếch
 đại và $\gamma$ là số mũ làm nhọn chóp. Với $\tau$ cao, $g_\tau$ bằng $0$ ở gần như
 toàn bộ phân phối, nên $s_{\text{gate}} \equiv b$ ở phần thân dưới và chỉ phần đuôi
 trên $10$--$13\%$ được cộng thêm. Đây chính là cách ``khoá kín'' phần thân — nơi
@@ -581,32 +585,32 @@ chấp.
 \subsection{Sửa lệch thang hiệu chuẩn trước khi trộn}
 
 Một lỗi kỹ thuật đáng ghi lại: khi tích hợp cụm $98$ mô hình
-\texttt{orth98\_stack} (OOF $5F\_Z14 = 0{,}952471$) cùng \texttt{mon34} và cụm tự
+\texttt{orth98\_stack} (OOF $5F\_Z14 = 0.952471$) cùng \texttt{mon34} và cụm tự
 huấn luyện \texttt{Own\_T2\_v10}, \texttt{orth98\_stack} có thứ hạng AUC cao hơn
-bản CleanShield cũ tới $+40{,}00$ điểm cơ sở, nhưng xác suất Platt của nó bị phình
-mạnh ở phân vị $q_{95}$: $0{,}0722$ so với mức chuẩn $0{,}0533$ của
-\texttt{mon34}. Hệ quả là Active Log-Loss bị phạt nặng ($0{,}048711$), và khi hồi
+bản CleanShield cũ tới $+40.00$ điểm cơ sở, nhưng xác suất Platt của nó bị phình
+mạnh ở phân vị $q_{95}$: $0.0722$ so với mức chuẩn $0.0533$ của
+\texttt{mon34}. Hệ quả là Active Log-Loss bị phạt nặng ($0.048711$), và khi hồi
 quy logistic tối ưu Log-Loss tìm trọng số, nó ép trọng số của \texttt{orth98}
-xuống chỉ còn $20{,}0\%$ — làm điểm CV tổng tụt về $0{,}952205$.
+xuống chỉ còn $20.0\%$ — làm điểm CV tổng tụt về $0.952205$.
 
 Hai kỹ thuật đồng bộ thang đã sửa dứt điểm vấn đề này:
 
 \begin{enumerate}
   \item \textbf{Kết hợp trong không gian Probit-Rank (Track 2).} Chuyển từng đầu ra
-        về phân vị đều $U(s) = (\operatorname{rank}(s) - 0{,}5)/N$ rồi ánh xạ qua
-        $\Phi^{-1}(U(s))$. Trong không gian $N(0,1)$ đồng nhất ấy, tổ hợp tuyến tính
+        về phân vị đều $U(s) = (\operatorname{rank}(s) - 0.5)/N$ rồi ánh xạ qua
+        $\Phi^{-1}(U(s))$. Trong không gian $N(0.1)$ đồng nhất ấy, tổ hợp tuyến tính
         \[
-        0{,}95 \cdot \Phi^{-1}\!\bigl(U(s_{\text{orth98}})\bigr)
-        + 0{,}05 \cdot \Phi^{-1}\!\bigl(U(s_{\text{Own\_T2\_v10}})\bigr)
+        0.95 \cdot \Phi^{-1}\!\bigl(U(s_{\text{orth98}})\bigr)
+        + 0.05 \cdot \Phi^{-1}\!\bigl(U(s_{\text{Own\_T2\_v10}})\bigr)
         \]
-        loại bỏ hoàn toàn nhiễu hiệu chuẩn và đẩy $5F\_Z14$ lên $0{,}952476$
-        ($seed = 42$) và $0{,}952491$ ($seed = 7$) — tức \emph{cao hơn cả} bản
+        loại bỏ hoàn toàn nhiễu hiệu chuẩn và đẩy $5F\_Z14$ lên $0.952476$
+        ($seed = 42$) và $0.952491$ ($seed = 7$) — tức \emph{cao hơn cả} bản
         \texttt{orth98} thuần, chứng tỏ $5\%$ từ mô hình tự huấn luyện mang thông
         tin trực giao thật chứ không phải nhiễu.
   \item \textbf{Đồng thang phân vị (Quantile Matching) cho Track 1.} Trước khi đưa
         xác suất đuôi của SuperClean v2 vào bộ bốn cổng, nhóm ánh xạ thứ hạng của nó
         sang đúng phân phối xác suất chuẩn của \texttt{tst34\_prob}
-        ($q_{95} = 0{,}0533$, $q_{99} = 0{,}3902$). Kỹ thuật này giữ trọn lực nâng
+        ($q_{95} = 0.0533$, $q_{99} = 0.3902$). Kỹ thuật này giữ trọn lực nâng
         cấp thứ hạng $+54$ điểm cơ sở mà không làm méo biên độ cổng.
 \end{enumerate}
 
@@ -614,68 +618,6 @@ Bài học kỹ thuật ở đây đáng nhấn mạnh: với dữ liệu mất 
 có AUC cao \emph{vẫn có thể phá hỏng} bộ meta tối ưu Log-Loss nếu thang xác suất
 của nó lệch. Chuẩn hoá về không gian hạng trước khi trộn không phải mẹo vặt mà là
 điều kiện cần để trọng số có ý nghĩa.
-
-Kết quả (Bảng~\ref{tab:scores} và Hình~\ref{fig:board}) đảo ngược kỳ vọng. Bản đứng
-đầu bảng công khai chỉ đạt $0{,}94595$ trên private, trong khi bản stack thuần
-cross-validation đạt $0{,}94949$ — cao hơn $0{,}0035$ dù điểm công khai thấp hơn
-$0{,}005$.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.44\linewidth]{figures/fig_scoreboard.png}
-\caption{Quan hệ public--private của $148$ lượt nộp. Đường chấm là
-public $=$ private. Hai cụm tách biệt: hướng bám public nằm dưới đường chéo, hướng
-thuần CV nằm trên.}
-\label{fig:board}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.46\linewidth]{figures/fig_gap.png}
-\caption{Khoảng cách public--private của mười nhóm chiến lược tiêu biểu. Đường chấm
-đánh dấu mức private cao nhất ($0{,}94949$). Màu đậm là các bản sạch; càng lên trên,
-trọng số bám bảng công khai càng lớn và khoảng cách càng rộng.}
-\label{fig:gap}
-\end{figure}
-
-Quy luật nghịch đảo này rất đều: càng tăng tỷ trọng nền bám Public LB
-($r_{\text{id}} \approx -0{,}068$), điểm công khai càng tiến sát $0{,}95804$ nhưng
-điểm private lại giảm đơn điệu từ $0{,}94949$ xuống $0{,}94595$. Ngay \emph{bên
-trong} Track 1, các bản giảm nhẹ trọng số nền — pha $22\%$ mô hình sạch đạt
-$0{,}94633$, mở cổng $0{,}83$ đạt $0{,}94609$ — đều có private cao hơn bản siết
-chặt nhất ($0{,}94595$). Nói cách khác, ngay cả trong nhánh ``xấu'', việc nghiêng
-về mô hình sạch vẫn luôn có lợi.
-
-Định lượng trên toàn bộ $148$ lượt nộp:
-\begin{itemize}
-  \item Tương quan Pearson public--private là $\mathbf{-0{,}32}$ (Spearman
-        $-0{,}79$), tức là \emph{trên toàn bộ} tập lượt nộp, điểm công khai cao hơn
-        có xu hướng đi kèm điểm private \emph{thấp} hơn.
-  \item Hai mươi lượt thuộc hướng bám public có tương quan $\mathbf{-0{,}99}$: trong
-        nhóm này, mỗi bước leo bảng công khai gần như là một bước lùi private.
-  \item $128$ lượt còn lại (các bản thuần cross-validation) có tương quan $+0{,}16$
-        — gần như độc lập, cho thấy phần lớn phương sai private không được phản ánh ở
-        public.
-  \item \textbf{Mười file đứng đầu bảng công khai và mười file đứng đầu bảng private
-        không trùng nhau một file nào.}
-  \item Ba bản private cao nhất ($0{,}94949$; $0{,}94945$; $0{,}94941$) đều vượt
-        \emph{toàn bộ} nhánh Track 1 trong khoảng $+0{,}00346$ đến $+0{,}00354$ AUC —
-        một khoảng cách đủ lớn để đổi thứ hạng đáng kể trên một bảng có hàng nghìn
-        đội.
-\end{itemize}
-
-Vì sao v59 ($0{,}94949$) nhỉnh hơn Super-CleanShield v2 ($0{,}94941$) đúng
-$0{,}00008$ AUC? Hai nguyên nhân: (i) v59 tối ưu trực tiếp trên biên độ log-odds
-mượt từ mô hình tự huấn luyện mà \emph{không} áp sàn cứng Z1--Z14, nên tránh được
-rủi ro đẩy nhầm vài ca gian lận ngoại lệ hiếm hoi trên $240$ nghìn dòng private test
-xuống đáy; và (ii) v59 không phụ thuộc tới $95\%$ vào thứ hạng Probit của cụm mô
-hình công khai \texttt{orth98}. Đây cũng chính là nội dung hạn chế nêu ở
-Mục~\ref{sec:limits}: sàn cứng có cầu chì vẫn chỉ mang lợi ích biên rất nhỏ so với
-log-odds mượt thuần tuý.
-
-Bài học: khi bảng công khai chỉ phủ một phần tập kiểm tra và được cập nhật liên tục,
-việc tối ưu trực tiếp vào nó là overfitting vào một mẫu con. Thước đo nội bộ đúng
-đắn (cross-validation lồng nhau) là tài sản quý hơn điểm public.
 
 % =====================================================================
 \section{Kết quả thực nghiệm}
@@ -691,24 +633,89 @@ Bảng~\ref{tab:scores} là bốn bản chốt cuối cùng, một bản tham ch
 \toprule
 \textbf{Submission} & \textbf{Private} & \textbf{Public} \\
 \midrule
-\textbf{submission\_v59\_best\_single\_cv.csv} & \textbf{0,94949} & 0,95293 \\
-submission\_v100\_logit\_clean\_g000\_private\_hedge.csv & 0,94945 & 0,95306 \\
-sub\_track2\_super\_cleanshield\_v2\_z14.csv & 0,94941 & 0,95253 \\
-submission\_v98\_v77\_deid\_clean.csv & 0,94941 & 0,95315 \\
+\textbf{submission\_v59\_best\_single\_cv.csv} & \textbf{0.94949} & 0.95293 \\
+submission\_v100\_logit\_clean\_g000\_private\_hedge.csv & 0.94945 & 0.95306 \\
+sub\_track2\_super\_cleanshield\_v2\_z14.csv & 0.94941 & 0.95253 \\
+submission\_v98\_v77\_deid\_clean.csv & 0.94941 & 0.95315 \\
 \midrule
-\emph{(tham chiếu)} sub\_t1\_s167\_FINAL\_S1\_consensus.csv & 0,94595 & \textbf{0,95804} \\
+\emph{(tham chiếu)} sub\_t1\_s167\_FINAL\_S1\_consensus.csv & 0.94595 & \textbf{0.95804} \\
 \midrule
-\emph{(nền)} submission\_baseline.csv & 0,94313 & 0,94655 \\
+\emph{(nền)} submission\_baseline.csv & 0.94313 & 0.94655 \\
 \bottomrule
 \end{tabular}
-\caption{Bốn bản chốt. Ba bản đầu là stack thuần cross-validation, bản tham chiếu là
-blend bám bảng công khai.}
+\caption{Bốn bản chốt. Cả bốn bản đầu đều là stack thuần cross-validation; bản
+tham chiếu là blend bám bảng công khai.}
 \label{tab:scores}
 \end{table}
 
-Bốn bản đầu chênh nhau chưa tới $0{,}0001$ — chúng là các biến thể của cùng một kiến
+Bốn bản đầu chênh nhau chưa tới $0.0001$ — chúng là các biến thể của cùng một kiến
 trúc stack. Khoảng cách thực sự đáng kể là giữa nhóm này và bản bám public
-($0{,}0035$), và giữa tất cả chúng với baseline ($0{,}0064$).
+($0.0035$), và giữa tất cả chúng với baseline ($0.0064$).
+
+\subsection{Phân tích đối nghịch Public--Private trên 148 lượt nộp}
+
+Kết quả (Bảng~\ref{tab:scores} và Hình~\ref{fig:board}) đảo ngược kỳ vọng. Bản đứng
+đầu bảng công khai chỉ đạt $0.94595$ trên private, trong khi bản stack thuần
+cross-validation đạt $0.94949$ — cao hơn $0.0035$ dù điểm công khai thấp hơn
+$0.005$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.44\linewidth]{figures/fig_scoreboard.png}
+\caption{Quan hệ public--private của $148$ lượt nộp. Đường chấm là
+public $=$ private. Vì mọi bản đều có private thấp hơn public, toàn bộ điểm nằm
+\emph{phía dưới} đường chéo; các bản thuần cross-validation bám sát đường chéo ở
+góc trên-trái, còn các bản bám public trượt xa xuống góc dưới-phải.}
+\label{fig:board}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\linewidth]{figures/fig_gap.png}
+\caption{Khoảng cách public--private của mười nhóm chiến lược tiêu biểu. Đường chấm
+đánh dấu mức private cao nhất ($0.94949$). Màu đậm là các bản sạch; càng lên trên,
+trọng số bám bảng công khai càng lớn và khoảng cách càng rộng.}
+\label{fig:gap}
+\end{figure}
+
+Quy luật nghịch đảo này rất đều: càng tăng tỷ trọng nền bám Public LB
+($r_{\text{id}} \approx -0.068$), điểm công khai càng tiến sát $0.95804$ nhưng
+điểm private lại giảm đơn điệu từ $0.94949$ xuống $0.94595$. Ngay \emph{bên
+trong} Track 1, các bản giảm nhẹ trọng số nền — pha $22\%$ mô hình sạch đạt
+$0.94633$, mở cổng $0.83$ đạt $0.94609$ — đều có private cao hơn bản siết
+chặt nhất ($0.94595$). Nói cách khác, ngay cả trong nhánh ``xấu'', việc nghiêng
+về mô hình sạch vẫn luôn có lợi.
+
+Định lượng trên toàn bộ $148$ lượt nộp:
+\begin{itemize}
+  \item Tương quan Pearson public--private là $\mathbf{-0.32}$ (Spearman
+        $-0.79$), tức là \emph{trên toàn bộ} tập lượt nộp, điểm công khai cao hơn
+        có xu hướng đi kèm điểm private \emph{thấp} hơn.
+  \item Hai mươi lượt thuộc hướng bám public có tương quan $\mathbf{-0.99}$: trong
+        nhóm này, mỗi bước leo bảng công khai gần như là một bước lùi private.
+  \item $128$ lượt còn lại (các bản thuần cross-validation) có tương quan $+0.16$
+        — gần như độc lập, cho thấy phần lớn phương sai private không được phản ánh ở
+        public.
+  \item \textbf{Mười file đứng đầu bảng công khai và mười file đứng đầu bảng private
+        không trùng nhau một file nào.}
+  \item Ba bản private cao nhất ($0.94949$; $0.94945$; $0.94941$) đều vượt
+        \emph{toàn bộ} nhánh Track 1 trong khoảng $+0.00346$ đến $+0.00354$ AUC —
+        một khoảng cách đủ lớn để đổi thứ hạng đáng kể trên một bảng có hàng nghìn
+        đội.
+\end{itemize}
+
+Vì sao v59 ($0.94949$) nhỉnh hơn Super-CleanShield v2 ($0.94941$) đúng
+$0.00008$ AUC? Hai nguyên nhân: (i) v59 dựa trên mô hình tự huấn luyện và chỉ áp
+sàn \emph{bốn} tầng Z1--Z4, không áp hệ sàn mở rộng Z1--Z14 có cầu chì, nên tránh
+được rủi ro đẩy nhầm vài ca gian lận ngoại lệ hiếm hoi trên $240$ nghìn dòng private
+test xuống đáy; và (ii) v59 không phụ thuộc tới $95\%$ vào thứ hạng Probit của cụm
+mô hình công khai \texttt{orth98}. Đây cũng chính là nội dung hạn chế nêu ở
+Mục~\ref{sec:limits}: sàn cứng có cầu chì vẫn chỉ mang lợi ích biên rất nhỏ so với
+log-odds mượt thuần tuý.
+
+Bài học: khi bảng công khai chỉ phủ một phần tập kiểm tra và được cập nhật liên tục,
+việc tối ưu trực tiếp vào nó là overfitting vào một mẫu con. Thước đo nội bộ đúng
+đắn (cross-validation lồng nhau) là tài sản quý hơn điểm public.
 
 \subsection{Kiểm chứng chéo cho Track 2}
 
@@ -725,11 +732,11 @@ thông tin trực giao thật từ \texttt{Own\_T2\_v10}.
 \toprule
 \textbf{Phương pháp (Track 2)} & \textbf{s42} & \textbf{s07} & \textbf{$\Delta$ vs orth98} & \textbf{$r$(Act, id)} \\
 \midrule
-CleanShield cũ (75\% m34 + 25\% v10) & 0,952071 & --- & $-40{,}00$ pt & --- \\
-SuperClean v1 (meta Log-Loss chưa sửa) & 0,952205 & 0,952179 & $-26{,}62$ pt & $-0{,}000375$ \\
-Pure \texttt{orth98\_stack} (Z14\_TriCB) & 0,952471 & 0,952489 & $+0{,}00$ pt & $+0{,}000216$ \\
-QMatched Log-Odds Meta & 0,952442 & 0,952481 & $-2{,}89$ pt & $+0{,}000422$ \\
-\textbf{Probit 95\% orth98 + 5\% Own\_T2\_v10 (v2)} & \textbf{0,952476} & \textbf{0,952491} & $\mathbf{+0{,}51}$ pt & $+0{,}000244$ \\
+CleanShield cũ (75\% m34 + 25\% v10) & 0.952071 & --- & $-40.00$ pt & --- \\
+SuperClean v1 (meta Log-Loss chưa sửa) & 0.952205 & 0.952179 & $-26.62$ pt & $-0.000375$ \\
+Pure \texttt{orth98\_stack} (Z14\_TriCB) & 0.952471 & 0.952489 & $+0.00$ pt & $+0.000216$ \\
+QMatched Log-Odds Meta & 0.952442 & 0.952481 & $-2.89$ pt & $+0.000422$ \\
+\textbf{Probit 95\% orth98 + 5\% Own\_T2\_v10 (v2)} & \textbf{0.952476} & \textbf{0.952491} & $\mathbf{+0.51}$ pt & $+0.000244$ \\
 \bottomrule
 \end{tabular}
 \caption{Kiểm chứng chéo $5$-fold cho các biến thể Track 2 trên hai hạt giống (s42,
@@ -750,14 +757,17 @@ một câu hỏi cụ thể đặt ra từ kết quả của mốc trước.
 \toprule
 \textbf{Giai đoạn} & \textbf{Thay đổi kiến trúc \& kỹ thuật} & \textbf{Động lực thiết kế} \\
 \midrule
-Baseline -- v59 & Pipeline Stratified $5$-Fold CV, mô hình đơn lẻ sạch, không dùng \texttt{id}. & Tạo thước đo OOF ổn định, không rò rỉ, miễn nhiễm ID-drift. \\
+Nền tảng & Pipeline Stratified $5$-Fold CV, mô hình đơn lẻ (LightGBM, rồi thêm feature engineering), không dùng \texttt{id}. & Tạo thước đo OOF ổn định, không rò rỉ, miễn nhiễm ID-drift. \\
+\textbf{v59} & Stack đa mô hình: $280$ cặp dự đoán lọc còn $160$ công khai $+$ $97$ nội bộ, chuẩn hoá theo fold, trộn bằng tối ưu AUC lồng nhau, áp sàn bốn tầng Z1--Z4. & Bản chốt có private cao nhất ($0.94949$): bỏ phụ thuộc bảng công khai, tối ưu trực tiếp trên fold giữ lại. \\
 v60 -- v100 & Mở rộng tập mô hình, thử trộn logit/probit, tạo nhánh phòng thủ sạch (\texttt{v100\_clean\_g000}). & Đánh giá sự đánh đổi giữa điểm Public LB và rủi ro trôi phân phối. \\
-s140 -- s162 & Xây sàn phân tầng Z1--Z14, cầu chì đa mô hình $P < 0{,}01$, bộ $4$ cổng Top-$12\%$ cho Track 1. & Nâng trần Public LB lên $0{,}95800$ đồng thời kiểm soát rủi ro đẩy nhầm mẫu dương tính. \\
-s163 -- s164 & Tích hợp \texttt{orth98\_stack} ($98$ mô hình), sửa lệch thang bằng Quantile-Matching và Probit-Rank (Super-CleanShield v2). & Khôi phục $+27$ điểm CV cho Track 2 ($0{,}952476$) và đẩy Track 1 lên $0{,}95802$. \\
-s165 -- s167 & Loại nhánh rò $g_{70}$, siết cổng lõi $0{,}87$--$0{,}90$ (R2, R3), hợp nhất Consensus chốt Slot 1. & Đạt đỉnh Public LB $0{,}95804$ bền vững, song hành Slot 2 phòng thủ $0{,}95253$. \\
+s140 -- s162 & Xây hệ sàn mở rộng Z1--Z14, cầu chì đa mô hình $P < 0.01$, bộ $4$ cổng Top-$12\%$ cho Track 1. & Nâng trần Public LB lên $0.95800$ đồng thời kiểm soát rủi ro đẩy nhầm mẫu dương tính. \\
+s163 -- s164 & Tích hợp \texttt{orth98\_stack} ($98$ mô hình), sửa lệch thang bằng Quantile-Matching và Probit-Rank (Super-CleanShield v2). & Khôi phục $+27$ điểm CV cho Track 2 ($0.952476$) và đẩy Track 1 lên $0.95802$. \\
+s165 -- s167 & Loại nhánh rò $g_{70}$, siết cổng lõi $0.87$--$0.90$ (R2, R3), hợp nhất Consensus chốt Slot 1. & Đạt đỉnh Public LB $0.95804$ bền vững, song hành Slot 2 phòng thủ $0.95253$. \\
 \bottomrule
 \end{tabular}
-\caption{Lộ trình phát triển qua năm mốc kỹ thuật chính.}
+\caption{Lộ trình phát triển. Bản chốt \texttt{v59} là một stack đa mô hình có áp
+sàn Z1--Z4, không phải một mô hình đơn lẻ; các giai đoạn sau nó chỉ tinh chỉnh thêm
+cho hai nhánh nộp bài.}
 \label{tab:ladder}
 \end{table}
 
@@ -777,35 +787,37 @@ sau khi chuyển sang stack thuần cross-validation.}
 Ba giai đoạn:
 
 \begin{itemize}
-  \item \textbf{Nền tảng và đặc trưng ($0{,}9431 \to 0{,}9468$).} Baseline LightGBM
-        $5$-fold đạt OOF AUC $0{,}945821$. Feature engineering và target encoding
-        chống rò rỉ nâng mức này lên $0{,}94678$ trên private. Phần lớn mức tăng đến
-        từ hai việc có tính ``miễn phí'': dựng đúng thước đo nội bộ và khai thác
-        tương tác giữa các cờ rủi ro.
-  \item \textbf{Bẫy bảng công khai ($0{,}9484$).} Bộ đa mô hình
-        (LightGBM/XGBoost/CatBoost/GLM) đưa private lên khoảng $0{,}9487$, nhưng khi
+  \item \textbf{Nền tảng và đặc trưng ($0.9431 \to 0.9468$ trên private).} Baseline
+        LightGBM $5$-fold đạt OOF AUC $0.945821$ (private $0.94313$). Feature
+        engineering và target encoding chống rò rỉ nâng điểm private lên $0.94678$.
+        Phần lớn mức tăng đến từ hai việc có tính ``miễn phí'': dựng đúng thước đo nội
+        bộ và khai thác tương tác giữa các cờ rủi ro.
+  \item \textbf{Bẫy bảng công khai ($0.9484$).} Bộ đa mô hình
+        (LightGBM/XGBoost/CatBoost/GLM) đưa private lên khoảng $0.9487$, nhưng khi
         chuyển sang trộn dần với dự đoán của những người đứng đầu bảng công khai,
-        điểm công khai leo lên $0{,}9557$ trong khi điểm private tốt nhất \emph{giảm}
-        nhẹ về $0{,}9484$. Đây là giai đoạn ``đánh đổi tưởng như có lợi'': mỗi lượt
+        điểm công khai leo lên $0.9557$ trong khi điểm private tốt nhất \emph{giảm}
+        nhẹ về $0.9484$. Đây là giai đoạn ``đánh đổi tưởng như có lợi'': mỗi lượt
         nộp đều cải thiện một chỉ số và làm xấu chỉ số còn lại.
-  \item \textbf{Stack thuần cross-validation ($0{,}94949$).} Bỏ hoàn toàn tham chiếu
-        bảng công khai, chỉ tối ưu AUC trên fold giữ lại, đạt $0{,}94949$. Các biến
+  \item \textbf{Stack thuần cross-validation ($0.94949$).} Bỏ hoàn toàn tham chiếu
+        bảng công khai, chỉ tối ưu AUC trên fold giữ lại, đạt $0.94949$. Các biến
         thể lớp tuyến tính sau đó (pure-$L_1$ siêu rộng, nghiệm Newton/Cholesky chính
-        xác) và tinh chỉnh cuối cùng đưa điểm về khoảng $0{,}9492$--$0{,}9495$ —
+        xác) và tinh chỉnh cuối cùng đưa điểm về khoảng $0.9492$--$0.9495$ —
         đường cong gần như phẳng.
 \end{itemize}
 
 Nhận xét quan trọng: sau khi chuyển sang stack thuần cross-validation, mọi nỗ lực
-thêm đều không cải thiện private đáng kể. Đường cong bão hoà ở $0{,}9495$, và các
+thêm đều không cải thiện private đáng kể. Đường cong bão hoà ở $0.9495$, và các
 lượt nộp bám bảng công khai về sau còn \emph{làm giảm} điểm private. Đây là lý do
 nhóm dừng lại ở cấu hình này và dùng nó làm bản chốt.
 
 \subsection{Kết quả chung cuộc}
 
-Bốn bản chốt đều nằm trong nhóm dẫn đầu private. Với $0{,}94949$ cho Slot 1 và
-$0{,}94941$ cho Slot 2, nhóm \textbf{lọt vào Top 5\% chung cuộc}. Kết quả này đạt
-được \emph{không} nhờ bám bảng công khai — nơi nhóm từng đứng ở $0{,}95804$ — mà nhờ
-giữ được một mô hình sạch, tổng quát hoá tốt qua cú \emph{shake-up} ở private.
+Theo quy định tổng kết của cuộc thi, kết quả được xét trên toàn bộ lịch sử nộp bài,
+nên \textbf{thành tích cao nhất của nhóm là $0.94949$ private} (bản \texttt{v59}).
+Slot 2 khi thi đấu chốt bản phòng thủ Super-CleanShield v2 đạt $0.94941$, chỉ thấp
+hơn $0.00008$; chính cặp bài này đưa nhóm \textbf{lọt vào Top 5\% chung cuộc}. Kết
+quả đạt được \emph{không} nhờ bám bảng công khai — nơi nhóm từng đứng ở $0.95804$ —
+mà nhờ giữ được một mô hình sạch, tổng quát hoá tốt qua cú \emph{shake-up} ở private.
 Đây là minh chứng thực nghiệm rõ nhất cho chiến lược hai nhánh: một nhánh để đua
 điểm công khai, một nhánh để bảo hiểm kết quả cuối.
 
@@ -814,9 +826,9 @@ giữ được một mô hình sạch, tổng quát hoá tốt qua cú \emph{sha
 Để kết quả có thể kiểm chứng thay vì chỉ là một con số trên leaderboard, nhóm đóng
 gói tầng stack thành một lệnh chạy lại và một cổng so sánh tự động. Lệnh
 \texttt{fraud.run reproduce-v59} sinh lại bản chốt từ $531$ tệp dự đoán đã được đóng
-băng bằng SHA256, rồi so sánh với bản gốc: yêu cầu cùng $299.984$ dòng, cùng thứ tự
-\texttt{id}, Spearman $\ge 0{,}99999$ và lệch tuyệt đối $\le 10^{-9}$. Trên máy khác
-với môi trường huấn luyện, phép chạy lại cho Spearman $0{,}9966$ — đủ để khẳng định
+băng bằng SHA256, rồi so sánh với bản gốc: yêu cầu cùng $299,984$ dòng, cùng thứ tự
+\texttt{id}, Spearman $\ge 0.99999$ và lệch tuyệt đối $\le 10^{-9}$. Trên máy khác
+với môi trường huấn luyện, phép chạy lại cho Spearman $0.9966$ — đủ để khẳng định
 cùng một kiến trúc, nhưng chưa đủ để khẳng định trùng khít do dung sai của bộ giải
 hồi quy. Đây là một hạn chế được nêu thẳng thắn ở Mục~\ref{sec:limits}.
 
@@ -827,18 +839,18 @@ hồi quy. Đây là một hạn chế được nêu thẳng thắn ở Mục~\r
 
 \begin{itemize}
   \item \textbf{Phát hiện cấu trúc dữ liệu thay vì tinh chỉnh mô hình.} Đóng góp lớn
-        nhất không đến từ một thuật toán mới, mà từ việc nhận ra $39.149$ dòng có tỷ
+        nhất không đến từ một thuật toán mới, mà từ việc nhận ra $39,149$ dòng có tỷ
         lệ gian lận đúng bằng $0$. Phép dịch thứ hạng dựa trên quan sát này vừa an
         toàn (không thể làm giảm AUC trên phân phối huấn luyện) vừa miễn phí (không
         cần thêm một mô hình nào).
   \item \textbf{Stack tối ưu đúng chỉ số mục tiêu.} Trộn bằng cách cực tiểu hoá trực
         tiếp $-\mathrm{AUC}$ lồng nhau, thay vì tối ưu log-loss rồi hy vọng AUC đi
-        theo. Sự khác biệt này là $0{,}0005$--$0{,}001$ AUC trong thực nghiệm của
+        theo. Sự khác biệt này là $0.0005$--$0.001$ AUC trong thực nghiệm của
         nhóm.
   \item \textbf{Chuẩn hoá theo fold.} Biến đổi hạng \emph{trong từng fold} loại bỏ
         trôi offset — nguyên nhân phổ biến khiến điểm $5$-fold thấp hơn điểm OOF toàn
         cục.
-  \item \textbf{Khử trùng thông minh.} Loại các bản tương quan $> 0{,}99995$ trước
+  \item \textbf{Khử trùng thông minh.} Loại các bản tương quan $> 0.99995$ trước
         khi stack giúp ma trận không suy biến và giữ trọng số có ý nghĩa.
   \item \textbf{Có cổng kiểm chứng.} Toàn bộ tầng stack chạy lại được bằng một lệnh
         và tự so sánh với bản gốc, nên kết quả không phải một con số không thể truy
@@ -850,33 +862,35 @@ hồi quy. Đây là một hạn chế được nêu thẳng thắn ở Mục~\r
 
 \begin{itemize}
   \item \textbf{Stack phụ thuộc tập artifact cố định.} Kết quả được đóng băng theo
-        $531$ tệp dự đoán ($\approx 2{,}3$ GB) có kiểm tra SHA256. Sinh lại $117$ cặp
+        $531$ tệp dự đoán ($\approx 2.3$ GB) có kiểm tra SHA256. Sinh lại $117$ cặp
         out-of-fold của chính nhóm cần GPU và hàng giờ, nên khả năng tái lập trọn vẹn
-        chỉ đạt mức Spearman $0{,}9966$ trên máy khác.
+        chỉ đạt mức Spearman $0.9966$ trên máy khác.
   \item \textbf{Phụ thuộc gói dự đoán công khai.} Một phần lớn mô hình nền đến từ các
         gói out-of-fold công khai, nên kết quả là sức mạnh của cả một hệ sinh thái,
         không phải của một mô hình đơn.
   \item \textbf{Không có hiệu chuẩn xác suất.} Đầu ra là hạng đã chuẩn hoá. Phù hợp
         với AUC nhưng không dùng trực tiếp được cho bài toán cần xác suất tuyệt đối
         (ví dụ quyết định chặn theo ngưỡng chi phí).
-  \item \textbf{Vùng không gian lận fit trên phân phối công khai.} Nếu phân phối tập
-        riêng khác đi, lợi ích của offset giảm. Nhóm không kiểm chứng được điều này
-        vì private không công bố nhãn.
+  \item \textbf{Vùng không gian lận được tìm trên tập huấn luyện.} Các ngưỡng Z1--Z4
+        và Z1--Z14 đều được fit trên \texttt{train.csv} (nơi có nhãn), không phải trên
+        tập public test — tập này không có nhãn nên không thể dùng để fit. Rủi ro thực
+        sự là nếu \emph{phân phối} của tập private khác tập huấn luyện thì lợi ích của
+        offset giảm; nhóm không kiểm chứng được điều này vì private không công bố nhãn.
 \end{itemize}
 
 \subsection{Bài học rút ra}
 
 \begin{itemize}
   \item \textbf{Điểm public không phải thước đo.} Tương quan public--private trên
-        $148$ lượt nộp là $\mathbf{-0{,}32}$, và riêng nhóm bám bảng công khai là
-        $\mathbf{-0{,}99}$. Mười file đầu bảng công khai và mười file đầu bảng private
+        $148$ lượt nộp là $\mathbf{-0.32}$, và riêng nhóm bám bảng công khai là
+        $\mathbf{-0.99}$. Mười file đầu bảng công khai và mười file đầu bảng private
         không trùng một file nào. Bài học: chỉ tin vào cross-validation lồng nhau,
         không đặt cược vào một con số do ban tổ chức công bố.
   \item \textbf{Hiểu cơ chế sinh dữ liệu trước khi tối ưu mô hình.} Một quy tắc tất
         định đơn giản (bốn tầng điều kiện) đóng góp nhiều hơn hàng chục biến thể lớp
         tuyến tính. Trên bài toán có cấu trúc, phân tích dữ liệu mang lại nhiều điểm
         hơn kiến trúc phức tạp.
-  \item \textbf{Đường cong bão hoà là thông tin.} Sau khi đạt $0{,}9495$, mọi nỗ lực
+  \item \textbf{Đường cong bão hoà là thông tin.} Sau khi đạt $0.9495$, mọi nỗ lực
         thêm đều phẳng. Nhận ra điểm bão hoà và dừng lại đúng lúc tiết kiệm nhiều
         công sức hơn việc tiếp tục leo thang.
   \item \textbf{Đánh giá nội bộ đúng là nền tảng.} Bước nhảy lớn nhất của dự án không
@@ -897,25 +911,29 @@ mô hình phức tạp.
 \begin{enumerate}[leftmargin=1.6em,label={[\arabic*]},itemsep=0pt,topsep=2pt]
   \item Kaggle, \emph{Predicting Credit Card Fraud} (Playground Series --- Season 6,
         Episode 11), 2026. \texttt{playground-series-s6e11}.
-  \item Ke, G. et al. LightGBM: A Highly Efficient Gradient Boosting Decision Tree.
-        \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
-  \item Chen, T. and Guestrin, C. XGBoost: A Scalable Tree Boosting System.
-        \emph{Proceedings of the 22nd ACM SIGKDD}.
-  \item Prokhorenkova, L. et al. CatBoost: Unbiased Boosting with Categorical
-        Features. \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
+  \item Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., \& Liu, T.-Y.
+        LightGBM: A Highly Efficient Gradient Boosting Decision Tree.
+        \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2017.
+  \item Chen, T., \& Guestrin, C. XGBoost: A Scalable Tree Boosting System.
+        \emph{Proceedings of the 22nd ACM SIGKDD}, 785--794, 2016.
+  \item Prokhorenkova, L., Gusev, G., Vorobev, A., Dorogush, A. V., \& Gulin, A.
+        CatBoost: Unbiased Boosting with Categorical Features.
+        \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2018.
   \item Pedregosa, F. et al. Scikit-learn: Machine Learning in Python.
-        \emph{Journal of Machine Learning Research}.
+        \emph{Journal of Machine Learning Research}, 12, 2825--2830, 2011.
   \item Powell, M. J. D. An Efficient Method for Finding the Minimum of a Function of
-        Several Variables without Calculating Derivatives. \emph{The Computer Journal}.
-  \item Gorishniy, Y. et al. Revisiting Deep Learning Models for Tabular Data.
-        \emph{Advances in Neural Information Processing Systems (NeurIPS)}.
-  \item Gorishniy, Y. et al. TabM: Advancing Tabular Deep Learning with
-        Parameter-Efficient Ensembling. \emph{ICLR}.
+        Several Variables without Calculating Derivatives.
+        \emph{The Computer Journal}, 7(2), 155--162, 1964.
+  \item Gorishniy, Y., Rubachev, I., Khrulkov, V., \& Babenko, A. Revisiting Deep
+        Learning Models for Tabular Data.
+        \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2021.
+  \item Gorishniy, Y., Kotelnikov, A., \& Babenko, A. TabM: Advancing Tabular Deep
+        Learning with Parameter-Efficient Ensembling. \emph{ICLR}, 2025.
   \item Micci-Barreca, D. A Preprocessing Scheme for High-Cardinality Categorical
         Attributes in Classification and Prediction Problems.
-        \emph{ACM SIGKDD Explorations Newsletter}.
+        \emph{ACM SIGKDD Explorations Newsletter}, 3(1), 27--32, 2001.
   \item Demšar, J. Statistical Comparisons of Classifiers over Multiple Data Sets.
-        \emph{Journal of Machine Learning Research}.
+        \emph{Journal of Machine Learning Research}, 7, 1--30, 2006.
   \item Fawcett, T. An Introduction to ROC Analysis.
         \emph{Pattern Recognition Letters}, 27(8), 861--874, 2006.
   \item Platt, J. C. Probabilistic Outputs for Support Vector Machines and Comparisons

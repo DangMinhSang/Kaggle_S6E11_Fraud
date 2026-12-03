@@ -74,14 +74,16 @@ ax.text(1, counts[1] * 0.30, "1.6699%", ha="center", va="center", fontsize=6.5,
 save(fig, "fig_fraud_rate.png")
 
 # ------------------------------------------------------- fig_risk_scatter
+# Cố ý KHÔNG lọc theo "đa tạp hoạt động": mục đích của hình là cho thấy toàn bộ
+# tập huấn luyện, và rằng không có điểm gian lận nào nằm bên trái r = 13.1.
 fig, ax = plt.subplots(figsize=(3.1, 2.3))
 sub = np.random.default_rng(0).choice(len(tr), 40000, replace=False)
-m0 = active[sub] & (y[sub] == 0)
-m1 = active[sub] & (y[sub] == 1)
+m0 = y[sub] == 0
+m1 = y[sub] == 1
 ax.scatter(mr[sub][m0], vs[sub][m0], s=1.4, c="0.72", linewidths=0, label="Bình thường")
 ax.scatter(mr[sub][m1], vs[sub][m1], s=1.6, c="black", linewidths=0, label="Gian lận")
-ax.axvline(13.1, color="black", linewidth=0.6, linestyle="--")
-ax.text(13.9, 66, r"$r=13.1$", fontsize=6.5)
+ax.axvline(13.1, color="black", linewidth=0.7, linestyle="--")
+ax.text(13.9, 66, r"$r=13{,}1$", fontsize=6.5)
 ax.set_xlabel("merchant_risk_score")
 ax.set_ylabel("velocity_score")
 ax.legend(frameon=False, fontsize=6.5, loc="upper right", markerscale=3)
